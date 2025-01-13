@@ -1,0 +1,8 @@
+services:
+  src:
+    build: ./
+    tty: true
+    environment:
+      - GZCTF_FLAG=hzuctf{i_L0ve_CTF i_will_be-A Hacker!!}
+    ports:
+      - "1038:80"

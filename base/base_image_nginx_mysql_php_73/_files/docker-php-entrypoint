@@ -21,6 +21,10 @@ if [[ -f /var/www/html/db.sql ]]; then
     rm -f /var/www/html/db.sql
 fi
 
+if [ $RECORD_LOG -eq 0 ]; then
+    sed -i 's/access_log/#access_log/' /etc/nginx/nginx.conf
+fi
+
 php-fpm &
 
 nginx &

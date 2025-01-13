@@ -1,10 +1,12 @@
 FROM php:7.3-fpm-alpine
 
+ENV RECORD_LOG=1
+
 COPY _files /tmp/
 COPY src /var/www/html
 
 RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.ustc.edu.cn/g' /etc/apk/repositories \
-    && apk add --update --no-cache nginx-mod-http-lua tar mysql mysql-client \
+    && apk add --update --no-cache nginx-mod-http-lua tar mysql mysql-client curl \
     && mkdir -p /run/nginx \
     # mysql ext
     && docker-php-source extract \
@@ -23,6 +25,8 @@ RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.ustc.edu.cn/g' /etc/apk/repositorie
     && chown -R www-data:www-data /var/www/html \    
     && mv /tmp/docker-php-ext-mysqli.ini /usr/local/etc/php/conf.d \
     && mv /tmp/docker-php-ext-pdo_mysql.ini /usr/local/etc/php/conf.d \
+    # about to destroy
+    && mv /tmp/about_to_destroy /about_to_destroy && chmod +x /about_to_destroy \
     # clear
     && rm -rf /tmp/*
 

@@ -6,6 +6,9 @@ fi
 
 php-fpm &
 
+if [ $RECORD_LOG -eq 0 ]; then
+    sed -i 's/access_log/#access_log/' /etc/nginx/nginx.conf
+fi
 nginx &
 
 echo "Running..."

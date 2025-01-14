@@ -1,0 +1,24 @@
+services:
+  web:
+    image: nginx
+    container_name: xssplatform_nginx
+    restart: always
+    volumes:
+      - ./src/nginx.conf:/etc/nginx/nginx.conf
+      - ./src/html:/var/www/html
+    ports:
+      - "9002:80"
+  php:
+    build: ./src
+    restart: always
+    container_name: xssplatform_php
+  db:
+    image: mariadb:10
+    container_name: xssplatform_db
+    restart: always
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+    volumes:
+      - ./db/data:/var/lib/mysql
+      - ./db/scripts/:/docker-entrypoint-initdb.d
+      - ./src/html/xssplatform.sql:/xssplatform.sql

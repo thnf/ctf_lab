@@ -15,15 +15,17 @@ while true; do
         echo "Docker服务已经启动。"
         break
     else
-        echo "Docker服务尚未启动，等待1秒..."
-        sleep 1
+        echo "Docker服务尚未启动，等待0.1秒..."
+        sleep 0.1
     fi
 done
 
-# 检查是否镜像是否已经准备好好
-if [ -f /app/prepared ]; then
+# 在docker服务启动好后，运行run.sh
+# 工作目录为/app
+if [ -f /app/run.sh ]; then
     cd /app/
-    docker compose up -d
+    chmod +x run.sh
+    ./run.sh
 fi
 
 tail -f /dev/null

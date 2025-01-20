@@ -75,9 +75,9 @@ RUN apk add --no-cache alpine-sdk bash libstdc++ libc6-compat python3 krb5-dev &
     rm -rf /tmp/*
 
 USER node
+RUN cd && mkdir code-server && cd code-server && cnpm install code-server
 COPY _files /tmp/
-RUN cd && mkdir code-server && cd code-server && cnpm install code-server && \
-    mkdir -p /home/node/.local/share/code-server/extensions && \
+RUN mkdir -p /home/node/.local/share/code-server/extensions && \
     mkdir -p /home/node/.local/share/code-server/User && \
     cp -a /tmp/local/extensions/* /home/node/.local/share/code-server/extensions && \
     cp -a /tmp/local/User/argv.json /home/node/.local/share/code-server/User && \

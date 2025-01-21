@@ -76,15 +76,16 @@ RUN apk add --no-cache alpine-sdk bash libstdc++ libc6-compat python3 krb5-dev &
 
 USER node
 RUN cd && mkdir code-server && cd code-server && cnpm install code-server
+
+USER root
 COPY _files /tmp/
 RUN mkdir -p /home/node/.local/share/code-server/extensions && \
     mkdir -p /home/node/.local/share/code-server/User && \
     cp -a /tmp/local/extensions/* /home/node/.local/share/code-server/extensions && \
-    cp -a /tmp/local/User/argv.json /home/node/.local/share/code-server/User && \
-    cp -a /tmp/local/languagepacks.json /home/node/.local/share/code-server/
-
-USER root
-RUN mv /tmp/nginx.conf /etc/nginx/nginx.conf && \
+    cp /tmp/local/User/argv.json /home/node/.local/share/code-server/User && \
+    cp /tmp/local/languagepacks.json /home/node/.local/share/code-server/ && \
+    chown -R node:www-data /home/node/.local/share/code-server && \
+    mv /tmp/nginx.conf /etc/nginx/nginx.conf && \
     mv /tmp/flag.sh /flag.sh && \
-    mv /tmp/html/* /var/www/html && chown -R www-data:www-data /var/www/html && \
+    mv /tmp/html/* /var/www/html && chown -R node:www-data /var/www/html && \
     rm -rf /tmp/local

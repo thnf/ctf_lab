@@ -6,7 +6,7 @@
 </head>
 <body>
     <div>
-        你可以编辑test.php(使用<a href="/editor/" target="_blank">vscode</a>)，然后访问它:
+        你可以编辑test.php(使用<a href="/editor/" target="_blank">在线编辑器</a>)，然后访问它:
         <a href="/test.php" target="_blank">test.php</a>
     </div>
     <div>

@@ -1,6 +1,7 @@
 FROM php:7.3-fpm-alpine
 
 ENV RECORD_LOG=1
+ENV ENABLE_DB=1
 
 COPY _files /tmp/
 COPY src /var/www/html

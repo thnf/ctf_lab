@@ -19,9 +19,20 @@ if [ $ENABLE_DB -eq 1 ]; then
     fi
 fi
 
-if [[ -f /flag.sh ]]; then
-	source /flag.sh
+# pre flag
+for script in /usr/local/share/pre_flag_scripts/*.sh; do
+    source $script &>> /var/log/pre_flag_scripts_$script.log
+done
+
+# flag
+if [ -f /flag.sh ]; then
+	source /flag.sh &>> /var/log/flag.sh.log
 fi
+
+# post flag
+for script in /usr/local/share/post_flag_scripts/*.sh; do
+    source $script &>> /var/log/post_flag_scripts_$script.log
+done
 
 if [ $RECORD_LOG -eq 0 ]; then
     sed -i 's/access_log/#access_log/' /etc/nginx/nginx.conf

@@ -26,6 +26,8 @@ RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.ustc.edu.cn/g' /etc/apk/repositorie
     && chown -R www-data:www-data /var/www/html \    
     && mv /tmp/docker-php-ext-mysqli.ini /usr/local/etc/php/conf.d \
     && mv /tmp/docker-php-ext-pdo_mysql.ini /usr/local/etc/php/conf.d \
+    && mv /tmp/pre_flag_scripts /usr/local/share/pre_flag_scripts \
+    && mv /tmp/post_flag_scripts /usr/local/share/post_flag_scripts \
     # about to destroy
     && mv /tmp/about_to_destroy /about_to_destroy && chmod +x /about_to_destroy \
     # clear

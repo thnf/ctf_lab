@@ -21,17 +21,21 @@ fi
 
 # pre flag
 for script in /usr/local/share/pre_flag_scripts/*.sh; do
-    source $script &>> /var/log/pre_flag_scripts_$script.log
+    if [ -f $script ]; then
+        source $script >> "${script##*/}.log" 2>&1
+    fi
 done
 
 # flag
 if [ -f /flag.sh ]; then
-	source /flag.sh &>> /var/log/flag.sh.log
+	source /flag.sh >> /var/log/flag.sh.log 2>&1
 fi
 
 # post flag
 for script in /usr/local/share/post_flag_scripts/*.sh; do
-    source $script &>> /var/log/post_flag_scripts_$script.log
+    if [ -f $script ]; then
+        source $script >> "${script##*/}.log" 2>&1
+    fi
 done
 
 if [ $RECORD_LOG -eq 0 ]; then

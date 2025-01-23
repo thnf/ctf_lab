@@ -71,8 +71,7 @@ RUN apk add --no-cache alpine-sdk bash libstdc++ libc6-compat python3 krb5-dev &
     npm config set registry https://registry.npmmirror.com && \
     npm config set strict-ssl false && \
     npm install -g cnpm && \
-    adduser -G www-data -s /bin/sh -D node && \
-    rm -rf /tmp/*
+    adduser -G www-data -s /bin/sh -D node
 
 USER node
 RUN cd && mkdir code-server && cd code-server && cnpm install code-server

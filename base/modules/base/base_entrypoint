@@ -1,0 +1,33 @@
+#!/bin/sh
+
+# pre flag
+for script in /usr/local/share/modules/*/pre_flag.sh; do
+    if [ -f $script ]; then
+        source $script >> /var/log/pre_flag.log 2>&1
+        rm $script
+    fi
+done
+
+# flag
+if [ -f /flag.sh ]; then
+	source /flag.sh >> /var/log/flag.log 2>&1
+    rm /flag.sh
+fi
+
+# post flag
+for script in /usr/local/share/modules/*/post_flag.sh; do
+    if [ -f $script ]; then
+        source $script >> /var/log/post_flag.log 2>&1
+        rm $script
+    fi
+done
+
+# run
+for script in /usr/local/share/modules/*/run.sh; do
+    if [ -f $script ]; then
+        source $script >> /var/log/run.log 2>&1
+        rm $script
+    fi
+done
+
+tail -F /dev/null

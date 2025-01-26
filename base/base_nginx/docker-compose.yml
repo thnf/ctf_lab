@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8085:80"
+    environment:
+      - GZCTF_FLAG=flag{dslkfjwoieru89234}

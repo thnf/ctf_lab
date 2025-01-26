@@ -1,0 +1,5 @@
+FROM alpine
+
+MODULE alpine
+MODULE base
+MODULE nginx

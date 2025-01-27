@@ -1,6 +1,6 @@
 services:
   ttyd:
-    image: 172.20.0.1:5000/ttyd_for_0_source_0_nmap
+    image: ttyd_for_0_source_0_nmap
     networks:
       mynet:
         ipv4_address: 172.16.238.2  # 为服务指定固定 IP

@@ -63,13 +63,11 @@ def renderModules(modules: list[str]):
             with open(post_run_dockerfile_path, 'r') as f:
                 post_run_dockerfile_contents.append(f.read())
     run_cmds.append('rm -rf /tmp/modules')
-    copy_module_dirs_str = '\n'.join([f'COPY modules/{d} /tmp/modules/{d}/' for d in modules])
+    copy_module_dirs_str = '\n'.join([f'COPY --from=modules {d} /tmp/modules/{d}/' for d in modules])
     pre_run_dockerfile_contents_str = '\n'.join(pre_run_dockerfile_contents)
     run_cmds_str = ' && \\\n    '.join(run_cmds)
     post_run_dockerfile_contents_str = '\n'.join(post_run_dockerfile_contents)
     return f'{pre_run_dockerfile_contents_str}\n{copy_module_dirs_str}\nRUN {run_cmds_str}\n{post_run_dockerfile_contents_str}'
 
 if __name__ == '__main__':
-    dir_path = sys.argv[1]
-    process_dockfile_template(os.path.join(dir_path, "Dockerfile.template"),
-                              os.path.join(dir_path, 'Dockerfile'))
+    process_dockfile_template("Dockerfile.template", 'Dockerfile')

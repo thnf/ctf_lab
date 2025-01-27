@@ -1,0 +1,18 @@
+FROM php:7.4-fpm-alpine
+
+MODULE alpine
+MODULE base
+MODULE nginx
+
+ARG IMAGE_NAME=base_nginx_php_74
+ARG SHARE_DIR=/usr/local/share/modules/$IMAGE_NAME
+ARG TMP_DIR=/tmp/modules/$IMAGE_NAME
+ENV NGINX_CONF_ADDITION_INDEX_FILES=index.php
+ENV NGINX_CONF_ADDITION_SERVER_CONTENT_FILES=$SHARE_DIR/conf/nginx_php.conf
+
+COPY files $TMP_DIR
+RUN rm -f /var/www/html/index.html /var/www/html/index.htm && \
+    mv $TMP_DIR/html/* /var/www/html/ && \
+    mkdir -p $SHARE_DIR && \
+    mv $TMP_DIR/conf $SHARE_DIR && \
+    mv $TMP_DIR/run.sh $SHARE_DIR

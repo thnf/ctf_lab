@@ -1,7 +1,0 @@
-#!/bin/sh
-
-file_path="/var/log/nginx/access.gz"
-upload_url="http://172.20.0.1:8000/ctf?gameId=$GAME_ID&challengeId=$CHALLENGE_ID&userId=$GZCTF_USER_ID"
-if [ -f "$file_path" ]; then
-    curl -X POST -F "log=@$file_path" "$upload_url"
-fi

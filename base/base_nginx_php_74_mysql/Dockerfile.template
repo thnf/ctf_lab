@@ -1,0 +1,4 @@
+FROM base_nginx_php_74
+
+MODULE mysql
+MODULE php_ext_mysql

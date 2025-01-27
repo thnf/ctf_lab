@@ -1,0 +1,2 @@
+ENV NGINX_CONF_ADDITION_INDEX_FILES=index.php
+ENV NGINX_CONF_ADDITION_SERVER_CONTENT_FILES=/usr/local/share/modules/php_runner_for_nginx/conf/nginx_php.conf

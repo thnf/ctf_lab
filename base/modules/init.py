@@ -51,7 +51,7 @@ def renderModules(modules: list[str]):
         run_cmds.append(f'mkdir -p {share_dir}')
 
         # scripts
-        scripts = ['pre_flag.sh', 'post_flag.sh', 'run.sh']
+        scripts = ['pre_flag.sh', 'post_flag.sh', 'run.sh', 'destroy.sh']
         for script in scripts:
             script_path = f'{dir_path}/{script}'
             if os.path.exists(script_path):

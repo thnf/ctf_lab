@@ -12,7 +12,7 @@ sed -i "s/ADDITION_INDEX_FILES/$NGINX_CONF_ADDITION_INDEX_FILES/" $SERVER_CONF_P
 if [ -n "$NGINX_CONF_ADDITION_SERVER_CONTENT_FILES" ]; then
     OLDIFS=$IFS
     IFS=';'
-    for path in "$NGINX_CONF_ADDITION_SERVER_CONTENT_FILES"; do
+    for path in $NGINX_CONF_ADDITION_SERVER_CONTENT_FILES; do
         if [ -n "$path" ]; then
             sed -i "/ADDITION_CONF/r $path" $SERVER_CONF_PATH
         fi

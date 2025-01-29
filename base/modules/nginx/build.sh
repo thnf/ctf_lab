@@ -1,6 +1,7 @@
 #!/bin/sh
 # install curl for nginx log file upload
 apk add --update --no-cache nginx-mod-http-lua curl && \
+mkdir -p /run/nginx && \
 TMP_DIR=/tmp/modules/nginx && \
 TMP_CONF_DIR=$TMP_DIR/conf && \
 CONF_DIR=/usr/local/share/modules/nginx/conf/ && \

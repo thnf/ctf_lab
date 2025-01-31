@@ -1,3 +1,4 @@
 FROM base_nginx_php_74
 
+MODULE php_ext_zip
 MODULE atheos

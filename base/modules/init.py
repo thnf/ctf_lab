@@ -33,7 +33,7 @@ def renderModules(modules: list[str]):
     run_cmds = []
     for module in modules:
         dir_path = f'modules/{module}'
-        assert os.path.isdir(dir_path), '{dir_path} not found!'
+        assert os.path.isdir(dir_path), f'{dir_path} not found!'
 
         # pre_run.Dockerfile
         pre_run_dockerfile_path = f'{dir_path}/pre_run.Dockerfile'

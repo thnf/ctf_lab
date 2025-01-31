@@ -1,0 +1,3 @@
+FROM base_nginx_php_74_mysql
+MODULE php_ext_zip
+MODULE atheos

@@ -12,6 +12,7 @@ projects = [
     'base_nginx_php_74_mysql',
     'base_nginx_php_74_mysql_atheos',
     'base_nginx_php_74_mysql_atheos_phpmyadmin',
+    'base_nginx_php_74_mysql_atheos_judge',
 ]
 
 def main():

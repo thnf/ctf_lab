@@ -1,0 +1,2 @@
+FROM base_nginx_php_74_mysql_atheos
+MODULE judge

@@ -1,0 +1,6 @@
+要求: 
+* 编写PHP代码查询数据库，数据库地址为localhost，用户名和密码都是root
+* 查询的数据库名为：DATABASE_NAME
+* 查询的表名为：TABLE_NAME
+* 查询的列名为：COLUMN_NAME
+* flag在该表的数据中

@@ -7,4 +7,4 @@ genRandomStr() {
 
 genRandomStr
 export RANDOM_ARG_NAME=a$randomStr
-sed -i "s/RANDOM_ARG_NAME/$RANDOM_ARG_NAME/" /var/www/html/hint.txt
+sed -i "s/RANDOM_ARG_NAME/$RANDOM_ARG_NAME/" /var/www/html/.hint.txt

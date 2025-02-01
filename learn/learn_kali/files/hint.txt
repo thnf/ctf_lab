@@ -1,0 +1,4 @@
+* ls(list)命令可以显示当前目录下有哪些文件和目录
+* cd(change directory)命令可以进入到某个目录
+* cat(concatenate)命令可以显示一个文件的内容
+* python3 xxx.py可以运行一个python脚本

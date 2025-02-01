@@ -1,0 +1,23 @@
+#!/usr/bin/python3
+
+import os
+import re
+import subprocess
+
+projects = [
+    'base_nginx',
+    'base_nginx_php_74',
+    'base_nginx_php_74_atheos',
+    'base_nginx_php_74_atheos_judge',
+    'base_nginx_php_74_mysql',
+    'base_nginx_php_74_mysql_atheos',
+    'base_nginx_php_74_mysql_atheos_phpmyadmin',
+]
+
+def main():
+    for project in projects:
+        print(project)
+        cmd = f'cd {project} && python3 modules/init.py && docker build -t {project} --build-context modules=modules . && cd ..'
+        subprocess.call(cmd, shell = True)
+
+main()

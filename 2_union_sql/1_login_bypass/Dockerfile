@@ -1,8 +1,8 @@
 FROM base_nginx_php_74_mysql
 
-COPY src /tmp/src
+COPY files /tmp/files
 
-RUN mv /tmp/src/html/* /var/www/html && \ 
-    mv /tmp/src/flag.sh /flag.sh
+RUN mv /tmp/files/html/* /var/www/html && \ 
+    mv /tmp/files/flag.sh /flag.sh
 
 

@@ -16,7 +16,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def judge(self):
         import judge
-        result = judge.judge(self.getArgs())
+        try:
+            result = judge.judge(self.getArgs())
+        except:
+            import traceback
+            return traceback.format_exc()
         if result == True:
             return flag
         return result

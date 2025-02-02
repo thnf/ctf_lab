@@ -1,4 +1,6 @@
 CREATE DATABASE IF NOT EXISTS test;
 USE test;
 CREATE TABLE users ( id int(3) NOT NULL AUTO_INCREMENT, username varchar(255) NOT NULL, passwd varchar(255) NOT NULL, PRIMARY KEY (id));
-INSERT INTO users (username, passwd) VALUES ('Dumb', '54521'), ('Angelina', '122345'), ('Dummy', '1245'), ('secure', '12345'), ('stupid', 'ksdjfkl'), ('superman', 'sdkfljkds'), ('batman', 'skldjfs'), ('admin', 'sdklfjsld');
+CREATE TABLE users2 ( id int(3) NOT NULL AUTO_INCREMENT, username varchar(255) NOT NULL, passwd varchar(255) NOT NULL, PRIMARY KEY (id));
+INSERT INTO users (username, passwd) VALUES ('Dumb', '123456'), ('Angelina', '123456'), ('Dummy', '888888'), ('secure', '123456'), ('stupid', '888888'), ('superman', '123456'), ('batman', '888888'), ('admin', 'sdklfjsld&^#(&FFKKD73ff');
+INSERT INTO users2 (username, passwd) VALUES ('Dumb2', '123456'), ('Angelina2', '123456'), ('Dummy2', '888888'), ('secure2', '123456'), ('stupid2', '888888'), ('superman2', '123456'), ('batman2', '888888'), ('admin2', 'sdklfjsld&^#(&FFKKD73ff');

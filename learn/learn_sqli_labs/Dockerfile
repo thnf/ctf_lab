@@ -1,5 +1,7 @@
 FROM base_nginx_php_74_mysql
 
+ENV RECORD_NGINX_LOG=0
+
 LABEL Author="xiangxw <xiangxw5689@126.com>"
 LABEL Blog="https://www.bilibili.com/video/BV1iu4m1w7CS/"
 

@@ -1,5 +1,7 @@
 FROM base_nginx_php_74_mysql_atheos_phpmyadmin
 
+ENV RECORD_NGINX_LOG=0
+
 COPY files /tmp/files
 
 RUN mv /tmp/files/html/* /var/www/html && \

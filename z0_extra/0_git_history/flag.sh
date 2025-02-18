@@ -16,7 +16,7 @@ git commit -m "add flag"
 
 # remove flag
 sed -i '10 d' index.html
-sed -i '9 a <h1>小小黑客，还想看我flag，聪明的我已经把它删掉了！哈哈</h1>' /var/www/html/index.html
+sed -i '9 a <h1>小小黑客，还想看我flag，聪明的我已经把它删掉了！哈哈。。。除非你有工具可以把.git目录全下载下来！</h1>' /var/www/html/index.html
 git add index.html
 git commit -m "remove flag"
 

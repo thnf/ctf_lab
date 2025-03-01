@@ -1,4 +1,4 @@
-FROM xiangxw/base_image_nginx_mysql_php_73
+FROM base_nginx_php_74_mysql
 
 COPY src /tmp/
 

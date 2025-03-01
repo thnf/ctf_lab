@@ -18,6 +18,10 @@ $sql = "select * from users where id='$id' limit 0,1";
 echo 'sql: ' . $sql;
 echo '<br>';
 
+if (strpos($_SERVER['HTTP_USER_AGENT'], 'sqlmap') !== false) {
+    die('先学好sql注入的原理，再用sqlmap吧');
+}
+
 $result = mysqli_query($con, $sql);
 if ($result) {
     $row = mysqli_fetch_array($result);
@@ -34,3 +38,5 @@ if ($result) {
 
 echo '<br>';
 echo '你会报错注入吗？ 数据库名是一个文件名，访问这个文件试试？';
+
+?>

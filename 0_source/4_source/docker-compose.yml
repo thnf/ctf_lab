@@ -3,6 +3,6 @@ services:
     build: ./
     tty: true
     environment:
-      - GZCTF_FLAG=hzuctf{i_L0ve_CTF i_will_be-A Hacker!!}
+      - GZCTF_FLAG=hzuctf{test}
     ports:
       - "8085:80"

@@ -9,6 +9,7 @@ RUN pip3 config set global.index-url https://mirrors.aliyun.com/pypi/simple/ && 
     mv /tmp/files/code_search.zip ./ && unzip code_search.zip && rm code_search.zip && \
     mv /tmp/files/pydictor-master.zip ./ && unzip pydictor-master.zip && rm pydictor-master.zip && \
     mv /tmp/files/git-dumper-master.zip ./ && unzip git-dumper-master.zip && rm git-dumper-master.zip && \
+    mv /tmp/files/sqlmap-1.9.2-15-gefd5e2b.zip ./ && unzip sqlmap-1.9.2-15-gefd5e2b.zip && rm sqlmap-1.9.2-15-gefd5e2b.zip && \
     cd git-dumper-master && pip3 install --break-system-packages -r requirements.txt && cd .. && \
     mv /tmp/files/ttyd.aarch64 /ttyd && chmod +x /ttyd && \
     ln -sf /usr/share/zoneinfo/$TIME_ZONE /etc/localtime && echo $TIME_ZONE > /etc/timezone && \

@@ -14,7 +14,7 @@ if (!$id) {
 // 检查ua必须包含sqlmap
 $ua = $_SERVER['HTTP_USER_AGENT'];
 if (stripos($ua, 'sqlmap') === false) {
-    die('好的，现在请使用sqlmap工具扫描');
+    die('好的，如果你已经学会了sql注入的原理，现在请使用sqlmap工具进行自动化地注入吧');
 }
 
 $sql = "select id, username, passwd$random_columns from users where id='$id' limit 0,1";

@@ -10,6 +10,11 @@ $id = $_GET['id'];
 if (!$id) {
     die('?id=1<br>传入id参数来查询对应id的用户信息吧');
 }
+
+if (strpos($_SERVER['HTTP_USER_AGENT'], 'sqlmap') !== false) {
+    die('先学好sql注入的原理，再用sqlmap吧');
+}
+
 $sql = "select id, username, passwd$random_columns from users where id='$id' limit 0,1";
 $result = mysqli_query($con, $sql);
 if ($result) {

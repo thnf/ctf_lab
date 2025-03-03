@@ -9,6 +9,10 @@ mysqli_select_db($con, $dbName);
 $username = $_POST['username'];
 $passwd = $_POST['passwd'];
 $sql = "select * from $tableName where username='$username' and passwd='$passwd' limit 0,1";
+
+echo $sql;
+echo '<br>';
+
 $result = mysqli_query($con, $sql);
 if ($result) {
     $row = mysqli_fetch_array($result);

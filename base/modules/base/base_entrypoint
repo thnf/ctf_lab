@@ -30,4 +30,10 @@ for script in /usr/local/share/modules/*/run.sh; do
     fi
 done
 
+# run
+if [ -f /run.sh ]; then
+	source /run.sh >> /var/log/run.log 2>&1 &
+    rm /run.sh
+fi
+
 tail -F /dev/null

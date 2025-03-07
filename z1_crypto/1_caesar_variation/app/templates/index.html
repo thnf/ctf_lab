@@ -1,0 +1,11 @@
+<html>
+<body>
+    <h1>变异凯撒</h1>
+    <p>密文: {{ cyphertext }}</p>
+    <p>明文第1个字符: {{ firstChar }}</p>
+    <form action="check" method="get">
+        <label for="plaintext">请输入明文：</label>
+        <input type="text" id="plaintext" name="plaintext" required>
+        <input type="submit" value="提交">
+    </form>
+</html>

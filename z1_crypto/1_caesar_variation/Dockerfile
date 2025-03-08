@@ -1,5 +1,5 @@
 FROM base_flask
 
-COPY app /home/web/app
+COPY app /home/python/app
 
-RUN chown -R web:web /home/web/app
+RUN chown -R python:python /home/python/app

@@ -9,7 +9,7 @@ cyphertext = caesar_variation.caesarVariation(plaintext)
 
 @app.route('/')
 def home():
-    return render_template('index.html', cyphertext = cyphertext, firstChar = plaintext[0])
+    return render_template('index.html', cyphertext = cyphertext)
 
 @app.route('/check')
 def check():

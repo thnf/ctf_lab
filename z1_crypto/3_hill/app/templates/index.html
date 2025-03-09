@@ -1,0 +1,20 @@
+<html>
+<head>
+    <script id="MathJax-script" async src="{{url_for('static', filename='js/MathJax/tex-chtml.js')}}"></script>
+</head>
+<body>
+    <h1>hill</h1>
+    <p>
+        \begin{bmatrix}
+          {{matrix[0][0]}} & {{matrix[0][1]}} \\
+          {{matrix[1][0]}} & {{matrix[1][1]}}
+        \end{bmatrix}
+    </p>
+    <p>密文: {{ ciphertext }}</p>
+    <p>格式: text???????????</p>
+    <form action="check" method="get">
+        <label for="plaintext">请输入明文：</label>
+        <input type="text" id="plaintext" name="plaintext" required>
+        <input type="submit" value="提交">
+    </form>
+</html>

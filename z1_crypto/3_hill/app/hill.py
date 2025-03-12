@@ -2,10 +2,9 @@ import random
 import math
 
 # 随机生成明文
-# 长度默认为32个字符，全小写字母，前面加上text
+# 长度默认为32个字符，全小写字母
 def genPlainText(len = 32):
-    randomStr = ''.join([chr(random.randint(97, 122)) for i in range(len)])
-    return f'text{randomStr}'
+    return ''.join([chr(random.randint(97, 122)) for i in range(len)])
 
 # 生成一个2x2的可逆矩阵，它的行列式与26互素
 def genInvertibleMatrix():

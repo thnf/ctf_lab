@@ -1,39 +1,69 @@
 import random
-import math
+from Crypto.Util.number import getPrime, inverse
 
-# 判断一个数是否为素数
-def is_prime(num):
-    if num < 2:
-        return False
-    for i in range(2, int(num ** 0.5) + 1):
-        if num % i == 0:
-            return False
-    return True
+# 生成两个随机的素数 p 和 q
+def generate_primes(bit_size):
+    p = getPrime(bit_size)
+    q = getPrime(bit_size)
+    while p == q:
+        q = getPrime(bit_size)
+    return p, q
 
-# 生成随机的4-6位的素数
-def generate_prime():
-    while True:
-        num = random.randint(10**3, 10**6)
-        if is_prime(num):
-            return num
-
-# 生成随机的e，满足e与phi互素
-def generate_e(phi):
-    while True:
-        e = random.randint(2, phi - 1)
-        if math.gcd(e, phi) == 1:
-            return e
-
-# 明文每个字符的ascii码进行加密
-def encrypt(text, e, n):
-    return [pow(ord(char), e, n) for char in text]
-
-# 生成题目
-def generate_problem(text):
-    p = generate_prime()
-    q = generate_prime()
+# 生成 RSA 密钥对
+def generate_keypair(bit_size):
+    p, q = generate_primes(bit_size)
     n = p * q
-    phi = (p - 1) * (q - 1)
-    e = generate_e(phi)
-    ciphertext = encrypt(text, e, n)
-    return (p, q, n, phi, e, ciphertext)
+    phi_n = (p - 1) * (q - 1)
+
+    # 选择一个合适的 e，通常选择 65537
+    e = 65537
+    while True:
+        if inverse(e, phi_n) is not None:
+            break
+        e = getPrime(16)
+
+    # 计算 d，d 是 e 模 phi(n) 的逆元
+    d = inverse(e, phi_n)
+
+    # 检查 d 是否满足安全性要求（抵抗 Wiener 攻击）
+    while d < n ** (1 / 4):
+        p, q = generate_primes(bit_size)
+        n = p * q
+        phi_n = (p - 1) * (q - 1)
+        e = 65537
+        while True:
+            if inverse(e, phi_n) is not None:
+                break
+            e = getPrime(16)
+        d = inverse(e, phi_n)
+
+    public_key = (n, e)
+    private_key = (n, d)
+    return public_key, private_key
+
+# RSA 加密
+def encrypt(plaintext, public_key):
+    n, e = public_key
+    return [pow(ord(char), e, n) for char in plaintext]
+
+# RSA 解密
+def decrypt(ciphertext, private_key):
+    n, d = private_key
+    return ''.join([chr(pow(char, d, n)) for char in ciphertext])
+
+if __name__ == "__main__":
+    # 选择密钥的位数，通常建议至少 2048 位以保证安全性
+    bit_size = 20
+    public_key, private_key = generate_keypair(bit_size)
+
+    # 要加密的明文
+    message = 'flag{skdlfjsldjfoi---34dfsd-sdfsde}'
+    print(f"原始明文: {message}")
+
+    # 加密
+    ciphertext = encrypt(message, public_key)
+    print(f"加密后的密文: {ciphertext}")
+
+    # 解密
+    decrypted_message = decrypt(ciphertext, private_key)
+    print(f"解密后的明文: {decrypted_message}")

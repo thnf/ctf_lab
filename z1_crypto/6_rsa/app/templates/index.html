@@ -1,0 +1,17 @@
+<html>
+<body>
+    <h1>RSA共模攻击-公司机密泄露事件</h1>
+    <p>
+    某科技公司发现内部通信系统被攻击，攻击者截获了两名高管对同一机密文件的加密邮件。经调查，两名高管使用了相同模数 n 但不同公钥指数e的 RSA 密钥对，这正是 "共谋攻击" 的典型漏洞。作为安全研究员，你需要利用这一漏洞还原明文。
+    </p>
+    <p>n = {{ n }}</p>
+    <p>e1 = {{ e_2048 }}</p>
+    <p>e2 = {{ e }}</p>
+    <p>c1 = {{ ciphertext1 }}</p>
+    <p>c2 = {{ ciphertext2 }}</p>
+    <form action="check" method="get">
+        <label for="plaintext">机密文件: </label>
+        <input type="text" id="plaintext" name="plaintext" required>
+        <input type="submit" value="提交">
+    </form>
+</html>

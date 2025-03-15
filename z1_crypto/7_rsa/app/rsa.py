@@ -72,7 +72,12 @@ def encrypt():
     c1 = pow(m, e, n1)
     c2 = pow(m, e, n2)
     c3 = pow(m, e, n3)
-    return plaintext, n1, n2, n3, c1, c2, c3
+
+    time_prefix = f'{timestamp[:4]}-{timestamp[4:6]}-{timestamp[6:8]} {timestamp[8:]}'
+    time1 = f'{time_prefix}:00:00'
+    time2 = f'{time_prefix}:00:05'
+    time3 = f'{time_prefix}:00:10'
+    return plaintext, n1, n2, n3, c1, c2, c3, time1, time2, time3
 
 #解密过程
 # 低指数攻击函数

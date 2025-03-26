@@ -9,6 +9,9 @@ if (isset($_GET['ip'])) {
     if(preg_match('/flag/', $ip)) {
         die('不能有flag');
     }
+    if(preg_match('/=/', $ip)) {
+        die('不能有=');
+    }
 	$output = shell_exec('ping -c 3 ' . $ip);
     echo "<pre>" . $output . "</pre>";
 } else {

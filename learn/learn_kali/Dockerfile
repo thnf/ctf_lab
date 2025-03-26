@@ -14,5 +14,6 @@ RUN pip3 config set global.index-url https://mirrors.aliyun.com/pypi/simple/ && 
     mv /tmp/files/ttyd.aarch64 /ttyd && chmod +x /ttyd && \
     ln -sf /usr/share/zoneinfo/$TIME_ZONE /etc/localtime && echo $TIME_ZONE > /etc/timezone && \
     mv /tmp/files/hint.txt ~/hint.txt && \
-    echo 'cat ~/hint.txt'>> ~/.bashrc
+    echo 'cat ~/hint.txt'>> ~/.bashrc && \
+    echo 'alias hint="cat ~/hint.txt"'>> ~/.bashrc
 CMD ["/ttyd", "-p", "80", "-W", "bash"]

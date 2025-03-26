@@ -2,3 +2,5 @@
 * cd(change directory)命令可以进入到某个目录
 * cat(concatenate)命令可以显示一个文件的内容
 * python3 xxx.py可以运行一个python脚本
+* rz命令可以上传一个文件
+* sz xxx可以下载当前目录下的xxx文件

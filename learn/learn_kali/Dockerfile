@@ -1,7 +1,7 @@
 FROM kalilinux/kali-last-release:latest
 ENV TIME_ZONE=Asia/Shanghai
 WORKDIR /root
-RUN apt update && apt -y install curl unzip inetutils-ping python3 python3-pip vim nmap git
+RUN apt update && apt -y install curl unzip inetutils-ping python3 python3-pip vim nmap git lrzsz micro nano
 COPY files /tmp/files
 RUN pip3 config set global.index-url https://mirrors.aliyun.com/pypi/simple/ && \
     pip3 install --break-system-packages requests && \
@@ -16,4 +16,4 @@ RUN pip3 config set global.index-url https://mirrors.aliyun.com/pypi/simple/ && 
     mv /tmp/files/hint.txt ~/hint.txt && \
     echo 'cat ~/hint.txt'>> ~/.bashrc && \
     echo 'alias hint="cat ~/hint.txt"'>> ~/.bashrc
-CMD ["/ttyd", "-p", "80", "-W", "bash"]
+CMD ["/ttyd", "-p", "80", "-W", "-t", "enableZmodem=true", "bash"]

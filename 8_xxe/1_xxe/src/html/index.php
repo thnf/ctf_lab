@@ -23,7 +23,7 @@
     </td>
 </tr>
 </table>
-<div id="msg">你会xxe吗?</div>
+<div id="msg">XML大冒险：你能找到隐藏的宝藏吗？</div>
 </body>
 
 <script type='text/javascript'>

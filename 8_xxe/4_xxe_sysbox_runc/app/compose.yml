@@ -1,0 +1,23 @@
+services:
+  web1:
+    image: web1_for_8_xxe_4_xxe
+    tty: true
+    ports:
+      - "80:80"
+    networks:
+      mynet:
+        ipv4_address: 172.16.$IP1.2
+  web2:
+    image: web2_for_8_xxe_4_xxe
+    tty: true
+    environment:
+      - GZCTF_FLAG=$GZCTF_FLAG
+    networks:
+      mynet:
+        ipv4_address: 172.16.$IP1.$IP2
+networks:
+  mynet:
+    ipam:
+      driver: default
+      config:
+        - subnet: "172.16.$IP1.0/24"

@@ -6,7 +6,6 @@ function rand(){
  echo $(($num%$max+$min))
 }
 #rnd=$(rand 7000 700099)
-sed -i "/flag_here/ a \$flag=\"$GZCTF_FLAG\";" /var/www/html/index.php
-export GZCTF_FLAG=no_flag
-GZCTF_FLAG=no_flag
-rm /flag.sh
+sed -i "/flag_here/ a \$flag=\"$FLAG\";" /var/www/html/index.php
+export FLAG=no_flag
+FLAG=no_flag

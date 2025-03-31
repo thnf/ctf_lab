@@ -11,7 +11,7 @@ services:
     image: web2_for_8_xxe_4_xxe
     tty: true
     environment:
-      - GZCTF_FLAG=$GZCTF_FLAG
+      - FLAG=$FLAG
     networks:
       mynet:
         ipv4_address: 172.16.$IP1.$IP2

@@ -8,7 +8,6 @@ rnd1=$(rand 3 254)
 rnd2=$(rand 3 254)
 echo "IP1=$rnd1" >> /app/.env
 echo "IP2=$rnd2" >> /app/.env
-echo "GZCTF_FLAG=`cat /flag`" >> /app/.env
 rm /flag
 
 docker compose up -d

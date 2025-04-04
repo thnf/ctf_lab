@@ -29,15 +29,18 @@ const get_urls = async () => {
             resp.on('end', function () {
                 respText = Buffer.concat(respText, size);
                 let obj = JSON.parse(respText);
-                console.log(`get list: ${obj.length}`)
                 obj.forEach(async e => {
-                    await open_payload_url(`http://${DOMAIN}/backend/treehole_view.php?id=${e.id}`);
+                    await open_payload_url(`http://${DOMAIN}/#/view/${e.id}`);
                 })
             });
         });
     } catch (e) {
         console.error("[-] Get Urls\n", e.stack)
     }
+
+    setTimeout(() => {
+        get_urls();
+    }, 3000);
 }
 
 const get_session = async () => {
@@ -67,10 +70,6 @@ const get_session = async () => {
     } catch (e) {
         console.error("[-] Get Urls\n", e.stack)
     }
-
-    setTimeout(() => {
-        get_session();
-    }, 3000);
 }
 
 const open_payload_url = async (url) => {
@@ -126,7 +125,7 @@ const open_payload_url = async (url) => {
             waitUntil: 'networkidle2',
         });
 
-        await sleep(5 * 1000);
+        await page.waitFor(5 * 1000);
 
         // =========================
 

@@ -1,0 +1,34 @@
+services:
+  web:
+    image: web_for_a0_xss_3_xss_cookie
+    restart: always
+    ports:
+      - "80:80"
+    environment:
+      - PASSWORD=$PASSWORD
+      - FLAG=$FLAG
+    volumes:
+      - /var/log/nginx/:/var/log/nginx/
+    networks:
+      mynet:
+        ipv4_address: 172.16.20.2
+  xssbot:
+    image: xssbot_for_a0_xss_3_xss_cookie
+    restart: always
+    depends_on:
+      - web
+    environment:
+      - LOGIN_URL=http://172.16.20.2/backend/login.php
+      - PASSWORD=$PASSWORD
+      - ADMIN_URL=http://172.16.20.2/backend/treehole_list.php
+      - HOST=172.16.20.2
+      - REFERER_URL=http://172.16.20.2/backend/admin.php
+    networks:
+      mynet:
+        ipv4_address: 172.16.20.3
+networks:
+  mynet:
+    ipam:
+      driver: default
+      config:
+        - subnet: "172.16.20.0/24"

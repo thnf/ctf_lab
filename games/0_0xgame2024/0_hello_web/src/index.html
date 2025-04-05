@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>查看源代码</title>
+    <script>
+        document.addEventListener('contextmenu', function(e) {
+            alert('居心叵测，不许查看源代码！');
+            e.preventDefault();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12') {
+                alert('你想干嘛？你不许F12！');
+                e.preventDefault();
+            }
+        });
+    </script>
+</head>
+<body>
+    <h1>Welcome to 0xgame 2024</h1>
+    <!-- 看看FILE_NAME.php -->
+    <!-- 此乃flag的第一段：FLAG_PART1 -->
+    <p>这是一个简洁的网页，web方向的题基本都会有这么一个网站</p>
+    <p>零基础的同学不会的地方，可以尝试多搜索一下</p>
+</body>
+</html>

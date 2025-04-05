@@ -1,0 +1,1 @@
+ENV NGINX_CONF_ADDITION_SERVER_CONTENT_FILES=$NGINX_CONF_ADDITION_SERVER_CONTENT_FILES;/usr/local/share/modules/flask_runner_for_nginx/conf/nginx_flask.conf

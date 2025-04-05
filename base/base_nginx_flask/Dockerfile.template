@@ -1,0 +1,10 @@
+FROM alpine:3.21
+
+MODULE base
+MODULE alpine_mirror
+MODULE python3
+MODULE flask
+MODULE nginx
+MODULE flask_runner_for_nginx
+
+ENV ENABLE_DEFAULT_LOCATION=0

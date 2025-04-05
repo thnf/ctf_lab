@@ -21,4 +21,11 @@ if [ -n "$NGINX_CONF_ADDITION_SERVER_CONTENT_FILES" ]; then
 fi
 sed -i "/ADDITION_CONF/d" $SERVER_CONF_PATH
 
+
+# 如果ENABLE_DEFAULT_LOCATION为1，则启用默认的location
+if [ $ENABLE_DEFAULT_LOCATION -eq 1 ]; then
+    sed -i "/DEFAULT_LOCATION/r $CONF_DIR/default_location.conf" $SERVER_CONF_PATH
+fi
+sed -i "/DEFAULT_LOCATION/d" $SERVER_CONF_PATH
+
 sed -i "s|NGINX_CONF_PATH|$SERVER_CONF_PATH|" /etc/nginx/nginx.conf

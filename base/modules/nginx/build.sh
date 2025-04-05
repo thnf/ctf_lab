@@ -9,5 +9,6 @@ mkdir -p $CONF_DIR && \
 mv $TMP_CONF_DIR/nginx.conf /etc/nginx/nginx.conf && \
 mv $TMP_CONF_DIR/nginx_server_with_log.conf $CONF_DIR && \
 mv $TMP_CONF_DIR/nginx_server_without_log.conf $CONF_DIR && \
+mv $TMP_CONF_DIR/default_location.conf $CONF_DIR && \
 mkdir -p /var/www/html && \
 mv $TMP_DIR/html/* /var/www/html/

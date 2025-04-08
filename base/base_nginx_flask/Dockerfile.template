@@ -8,3 +8,4 @@ MODULE nginx
 MODULE flask_runner_for_nginx
 
 ENV ENABLE_DEFAULT_LOCATION=0
+WORKDIR /home/python/app

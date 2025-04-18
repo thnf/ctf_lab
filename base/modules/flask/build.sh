@@ -1,1 +1,1 @@
-pip install Flask
+pip install Flask==3.1.0

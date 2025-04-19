@@ -48,6 +48,10 @@ def restart():
     session.clear()
     return render_template("index.html", status="已重新开始")
 
+@app.route("/readme", methods=["GET"])
+def readme():
+    with open('readme.txt', 'r') as f:
+        return f.read().replace('\n', '<br>')
 
 @app.route("/", methods=["GET", "POST"])
 def index():

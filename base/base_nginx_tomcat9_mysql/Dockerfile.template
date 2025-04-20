@@ -1,0 +1,9 @@
+FROM alpine:3.19
+
+MODULE base
+MODULE alpine_mirror
+MODULE nginx
+MODULE tomcat9
+MODULE tomcat9_runner_for_nginx
+MODULE mysql
+ENV ENABLE_DEFAULT_LOCATION=0

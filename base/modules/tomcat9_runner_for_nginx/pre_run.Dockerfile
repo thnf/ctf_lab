@@ -1,0 +1,2 @@
+ENV NGINX_CONF_ADDITION_SERVER_CONTENT_FILES=$NGINX_CONF_ADDITION_SERVER_CONTENT_FILES;/usr/local/share/modules/tomcat9_runner_for_nginx/conf/nginx_tomcat9.conf
+WORKDIR /home/tomcat/tomcat

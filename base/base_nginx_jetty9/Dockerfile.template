@@ -1,0 +1,8 @@
+FROM alpine:3.19
+
+MODULE base
+MODULE alpine_mirror
+MODULE nginx
+MODULE jetty9
+MODULE jetty9_runner_for_nginx
+ENV ENABLE_DEFAULT_LOCATION=0

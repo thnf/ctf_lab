@@ -1,0 +1,2 @@
+ENV NGINX_CONF_ADDITION_SERVER_CONTENT_FILES=$NGINX_CONF_ADDITION_SERVER_CONTENT_FILES;/usr/local/share/modules/jetty9_runner_for_nginx/conf/nginx_jetty9.conf
+WORKDIR /home/jetty/jetty

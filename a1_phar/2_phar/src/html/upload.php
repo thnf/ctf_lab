@@ -61,5 +61,4 @@ if (in_array($file_ext, $allow_ext)) {
 } else {
     echo '只允许上传图片';
 }
-echo '<br><a href="/">回到首页</a>';
 ?>

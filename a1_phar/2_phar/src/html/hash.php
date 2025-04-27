@@ -27,5 +27,4 @@ if (isset($_GET['file'])) {
 } else {
     echo '请提供文件路径';
 }
-echo '<br><a href="/">回到首页</a>';
 ?>

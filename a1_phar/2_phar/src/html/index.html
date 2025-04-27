@@ -7,24 +7,56 @@
 </head>
 <body>
     <h2>上传图片</h2>
-    <form action="upload.php" method="post" enctype="multipart/form-data">
+    <form id="uploadForm">
         <label for="upload_file">选择文件:</label>
         <input type="file" name="upload_file" id="upload_file">
-        <input type="submit" value="上传">
+        <input type="button" value="上传" onclick="uploadFile()">
     </form>
+    <div id="upload_result"></div>
 
     <h2>sha1</h2>
     <input type="text" id="filePath" placeholder="请输入文件路径">
-    <button onclick="view()">计算</button>
+    <button onclick="hash()">计算</button>
+    <div id="sha1_result"></div>
 
     <script>
-        function view() {
+        async function uploadFile() {
+            const fileInput = document.getElementById('upload_file');
+            const file = fileInput.files[0];
+            if (!file) {
+                alert('请选择要上传的文件');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('upload_file', file);
+
+            try {
+                const response = await fetch('upload.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.text();
+                document.getElementById('upload_result').textContent = result;
+            } catch (error) {
+                document.getElementById('upload_result').textContent = '错误';
+            }
+        }
+
+        async function hash() {
             const filePath = document.getElementById('filePath').value;
             if (filePath === '') {
                 alert('请输入文件路径');
                 return;
             }
-            window.location.href = `hash.php?file=${encodeURIComponent(filePath)}`;
+            try {
+                const response = await fetch(`hash.php?file=${encodeURIComponent(filePath)}`);
+                const result = await response.text();
+                document.getElementById('sha1_result').innerHTML = result;
+            } catch (error) {
+                alert('发生错误');
+            }
         }
     </script>
 </body>

@@ -1,5 +1,11 @@
 #!/bin/sh
 
+# init
+if [ -f /init.sh ]; then
+	source /init.sh >> /var/log/init.log 2>&1
+    rm /init.sh
+fi
+
 # pre flag
 for script in /usr/local/share/modules/*/pre_flag.sh; do
     if [ -f $script ]; then

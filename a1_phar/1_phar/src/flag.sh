@@ -10,5 +10,5 @@ genRandomStr() {
 }
 
 genRandomStr
-filename="f${randomStr}"
+filename="f${randomStr}.phar"
 sed -i "s/filename/$filename/" /var/www/html/index.php

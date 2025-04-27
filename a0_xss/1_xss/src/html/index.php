@@ -54,6 +54,7 @@ window.alert = function() {
 
 <body>
 <div>你会XSS吗？</div>
+<div><small>不要缩放页面</small></div>
 <?php
 $id = $_GET['id'];
 if (isset($id)) {

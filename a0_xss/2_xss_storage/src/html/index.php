@@ -54,6 +54,7 @@ window.alert = function(d) {
 
 <body>
 <h1>在论坛里，你能发言，也能看到别人的发言</h1>
+<div><small>不要缩放页面</small></div>
 <?php
 $con = mysqli_connect('localhost', 'root', 'root');
 mysqli_select_db($con, 'hzuctf');

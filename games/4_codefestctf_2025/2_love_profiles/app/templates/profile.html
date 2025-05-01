@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block subtitle %}添加档案{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-4">添加您的档案</h1>
+    <form class="edit-card-form" method="POST" action="/profile">
+        <div class="mb-3">
+            <label for="lastName" class="form-label">姓</label>
+            <input type="text" class="form-control" id="lName" name="lName" required>
+        </div>
+        <div class="mb-3">
+            <label for="firstName" class="form-label">名</label>
+            <input type="text" class="form-control" id="fName" name="fName" required>
+        </div>
+        <div class="mb-3">
+            <label for="age" class="form-label">年龄</label>
+            <input type="number" class="form-control" id="age" name="age" required>
+        </div>
+        <div class="mb-3">
+            <label for="gender" class="form-label">性别</label>
+            <select class="form-select" id="gender" name="gender" required>
+                <option value="男">男</option>
+                <option value="女">女</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">描述</label>
+            <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">保存</button>
+    </form>
+</div>
+{% endblock %}

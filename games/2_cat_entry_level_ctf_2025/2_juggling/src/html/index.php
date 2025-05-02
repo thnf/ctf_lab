@@ -105,6 +105,7 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
             <input type="text" name="password" required>
             <input type="submit" value="登录">
         </form>
+        <p><a href="/www.zip">源代码</a></p>
     </div>
 </body>
 </html>

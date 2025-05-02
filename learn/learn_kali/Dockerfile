@@ -1,7 +1,7 @@
 FROM kalilinux/kali-last-release:latest
 ENV TIME_ZONE=Asia/Shanghai
 WORKDIR /root
-RUN apt update && apt -y install curl unzip inetutils-ping python3 python3-pip vim nmap git lrzsz micro nano
+RUN apt update && apt -y install curl unzip inetutils-ping python3 python3-pip vim nmap git lrzsz micro nano netcat-openbsd iproute2
 COPY files /tmp/files
 RUN pip3 config set global.index-url https://mirrors.aliyun.com/pypi/simple/ && \
     pip3 install --break-system-packages requests && \

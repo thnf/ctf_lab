@@ -1,5 +1,5 @@
 # record nginx log
-ARG RECORD_NGINX_LOG=1
+ARG RECORD_NGINX_LOG=0
 ENV RECORD_NGINX_LOG=$RECORD_NGINX_LOG
 
 # nginx log upload url

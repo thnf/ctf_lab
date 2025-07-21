@@ -6,6 +6,13 @@ import subprocess
 
 projects = [
     'base_nginx',
+    'base_nginx_flask',
+    'base_flask',
+    'base_flask_gmpy2',
+    'base_nginx_php_74_gd_mysql',
+    'base_docker_compose_app',
+    'base_xssbot',
+    # 以上是依赖第三方镜像的
     'base_nginx_php_74',
     'base_nginx_php_74_atheos',
     'base_nginx_php_74_atheos_judge',

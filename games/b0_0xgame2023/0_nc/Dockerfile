@@ -25,12 +25,9 @@ RUN chown root:root /etc/xinetd.d/ctf && \
 RUN mkdir /home/ctf/.secret
 
 COPY ./build/netcat /home/ctf/
-COPY ./build/flag /home/ctf/.secret/flag
-COPY ./build/flag_fake /home/ctf/flag
 
 RUN chown -R root:ctf /home/ctf && \
-    chmod -R 750 /home/ctf && \
-    chmod 740 /home/ctf/flag
+    chmod -R 750 /home/ctf
 
 CMD ["/start.sh"]
 

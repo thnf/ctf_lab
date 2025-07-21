@@ -1,7 +1,8 @@
 FROM kalilinux/kali-last-release:latest
 ENV TIME_ZONE=Asia/Shanghai
 WORKDIR /root
-RUN apt update && apt -y install curl unzip inetutils-ping python3 python3-pip vim nmap git lrzsz micro nano netcat-openbsd iproute2
+RUN sed -i "s@http://http.kali.org/kali@http://mirrors.tuna.tsinghua.edu.cn/kali@g" /etc/apt/sources.list && \
+    apt update && apt -y install curl unzip inetutils-ping python3 python3-pip vim nmap git lrzsz micro nano netcat-openbsd iproute2
 COPY files /tmp/files
 RUN pip3 config set global.index-url https://mirrors.aliyun.com/pypi/simple/ && \
     pip3 install --break-system-packages requests && \
@@ -11,7 +12,14 @@ RUN pip3 config set global.index-url https://mirrors.aliyun.com/pypi/simple/ && 
     mv /tmp/files/git-dumper-master.zip ./ && unzip git-dumper-master.zip && rm git-dumper-master.zip && \
     mv /tmp/files/sqlmap-1.9.2-15-gefd5e2b.zip ./ && unzip sqlmap-1.9.2-15-gefd5e2b.zip && rm sqlmap-1.9.2-15-gefd5e2b.zip && \
     cd git-dumper-master && pip3 install --break-system-packages -r requirements.txt && cd .. && \
-    mv /tmp/files/ttyd.aarch64 /ttyd && chmod +x /ttyd && \
+    arch="$(dpkg --print-architecture)" && \
+    arch="${arch##*-}" && \
+    case "${arch}" in \
+        amd64) cp /tmp/files/ttyd.x86_64 /ttyd ;; \
+        arm64) cp /tmp/files/ttyd.aarch64 /ttyd ;; \
+        *) echo "Unsupported architecture: ${arch}" && exit 1 ;; \
+    esac && \
+    chmod +x /ttyd && \
     ln -sf /usr/share/zoneinfo/$TIME_ZONE /etc/localtime && echo $TIME_ZONE > /etc/timezone && \
     mv /tmp/files/hint.txt ~/hint.txt && \
     echo 'cat ~/hint.txt'>> ~/.bashrc && \

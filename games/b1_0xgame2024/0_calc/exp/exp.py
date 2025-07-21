@@ -1,6 +1,6 @@
 from pwn import *
 context(arch='amd64', os='linux', log_level='debug')
-s=remote("139.159.246.128",60041)
+s=remote("139.159.246.128",60044)
 for i in range(200):
     s.recvuntil(b"===\n")
     dat=eval(s.recvuntil(b"=")[:-1])

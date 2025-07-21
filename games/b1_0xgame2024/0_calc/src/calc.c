@@ -19,7 +19,7 @@ void bufinit() {
     setvbuf(stdin,0,2,0);
     setvbuf(stdout,0,2,0);
     setvbuf(stderr,0,2,0);
-    alarm(10);
+    alarm(100);
 }
 
 int main() {
@@ -28,8 +28,8 @@ int main() {
     int a, b, op;
     long long ans, correct_ans;
     char operators[] = {'+', '-', '*'};
-    puts("Please solve 200 arithmetic problems:");
-    for (int i = 0; i < 0; i++) {
+    puts("Please solve 200 arithmetic problems in 100 seconds:");
+    for (int i = 0; i < 200; i++) {
         a = rand() % 100; // Limit the range to avoid overflow
         b = rand() % 100; // Limit the range to avoid overflow
         op = rand() % 3; // Randomly select an operator

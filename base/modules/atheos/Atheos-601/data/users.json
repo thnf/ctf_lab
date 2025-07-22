@@ -1,0 +1,15 @@
+{
+    "admin": {
+        "password": "$2y$10$40wwy\/nHk5aln\/Tb1NmnBuW9AnkTZvXSJ3aODShdQa0MrcQGaA1jO",
+        "resetPassword": false,
+        "activeProject": "\/var\/www\/html",
+        "creationDate": "2025-01-31 07:09:20",
+        "lastLogin": false,
+        "permissions": [
+            "configure",
+            "read",
+            "write"
+        ],
+        "userACL": "full"
+    }
+}

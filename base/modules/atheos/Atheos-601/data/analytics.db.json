@@ -1,0 +1,18 @@
+{
+    "enabled": "false",
+    "uuid": "679c7720cbc1e",
+    "iVersion": "NaN",
+    "rVersion": "NaN",
+    "first_heard": "2025\/01\/31",
+    "last_heard": "2025\/01\/31",
+    "php_version": "7.4.33",
+    "server_os": "nginx\/1.22.1",
+    "client_os": [
+        "Chrome"
+    ],
+    "timezone": "Asia\/Hong_Kong",
+    "language": "en",
+    "sessions": 0,
+    "totalUsage": "PT0S",
+    "plugins": []
+}

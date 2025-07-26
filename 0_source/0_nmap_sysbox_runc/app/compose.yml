@@ -12,6 +12,8 @@ services:
     image: web_for_0_source_0_nmap
     volumes:
       - ./html/:/usr/share/nginx/html/
+    environment:
+      - WEB_PORT=WEB_PORT_TODO
     networks:
       mynet:
         ipv4_address: 172.16.238.3  # 为服务指定固定 IP

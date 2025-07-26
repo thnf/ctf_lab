@@ -1,4 +1,6 @@
-FROM nginx:1.26.2-alpine
-ARG WEB_PORT=80
-RUN sed -i "s/80;/$WEB_PORT;/" /etc/nginx/conf.d/default.conf && \
+FROM alpine:3.22
+COPY entrypoint.sh /entrypoint.sh
+RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.ustc.edu.cn/g' /etc/apk/repositories && \
+    apk update && apk add nginx && \
     sed -i 's/worker_processes  auto/worker_processes  1/' /etc/nginx/nginx.conf
+CMD ["/entrypoint.sh"]

@@ -1,2 +1,3 @@
 ctf_old
 base/*/Dockerfile
+__pycache__

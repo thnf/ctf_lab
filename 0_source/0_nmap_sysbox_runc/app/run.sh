@@ -11,4 +11,5 @@ genRandomNum 8000 65535
 WEB_PORT=$randomNum
 
 sed -i "s/WEB_PORT_TODO/$WEB_PORT/" compose.yml
+docker load -i /app/images.tar
 docker compose up -d

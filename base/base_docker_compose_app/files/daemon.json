@@ -1,6 +1,5 @@
 {
     "registry-mirrors": [
-        "http://10.50.193.91:5000"
-    ],
-    "insecure-registries" : ["10.50.193.91:5000"]
+        "https://docker.m.daocloud.io"
+    ]
 }

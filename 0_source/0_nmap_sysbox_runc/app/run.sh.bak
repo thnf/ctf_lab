@@ -10,8 +10,5 @@ genRandomNum() {
 genRandomNum 8000 65535
 WEB_PORT=$randomNum
 
-cd web_for_0_source_0_nmap
-docker build --build-arg WEB_PORT=$WEB_PORT -t web_for_0_source_0_nmap .
-cd ..
-
+sed -i "s/WEB_PORT_TODO/$WEB_PORT/" compose.yml
 docker compose up -d

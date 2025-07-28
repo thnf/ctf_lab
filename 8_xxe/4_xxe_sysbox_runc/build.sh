@@ -3,7 +3,10 @@ set -euo pipefail
 IMAGE_NAME=8_xxe_4_xxe_sysbox_runc
 CONTAINER_NAME=temp_container
 
-cp -a ../../base/modules ./app
+echo 'save images...'
+docker save -o ./app/images.tar base_nginx_php_74
+echo 'done'
+
 docker build -t base_docker_compose_app_tmp .
 
 docker rm -f $CONTAINER_NAME > /dev/null 2>&1
@@ -15,7 +18,9 @@ echo 容器已启动
 echo 等待Docker守护进程启动...
 sleep 5
 
+echo 'init...'
 docker exec $CONTAINER_NAME sh /app/init.sh
+echo 'init done'
 
 echo 正在提交容器为新镜像...
 docker commit $CONTAINER_NAME $IMAGE_NAME

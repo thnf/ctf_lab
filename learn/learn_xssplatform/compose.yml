@@ -7,7 +7,7 @@ services:
       - ./src/nginx.conf:/etc/nginx/nginx.conf
       - ./src/html:/var/www/html
     ports:
-      - "9002:80"
+      - "60001:80"
   php:
     build: ./src
     restart: always

@@ -247,6 +247,7 @@ case 'viewcode':
     $smarty->assign('show', $show);
     $smarty->assign('url', $url);
     $smarty->assign('project', $project);
+    $code = str_replace('URL_ROOT_TODO', URL_ROOT, $code);
     $smarty->assign('code', $code);
     $smarty->assign('codeurl', $codeurl);
     $smarty->assign('scriptShow1', $scriptShow1);

@@ -1,0 +1,1 @@
+CREATE DATABASE IF NOT EXISTS xssplatform DEFAULT CHARSET utf8 COLLATE utf8_general_ci; use xssplatform; source /xssplatform.sql;UPDATE xssplatform.oc_user SET userName='admin',userPwd='03ededda186a6e49a089cf98d5eb739b',adminLevel=1 ORDER BY id ASC LIMIT 1;

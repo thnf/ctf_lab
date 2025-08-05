@@ -1,0 +1,17 @@
+services:
+  web:
+    image: nginx:1.26
+    volumes:
+      - ./src/nginx.conf:/etc/nginx/nginx.conf
+      - ./src/html:/var/www/html
+    ports:
+      - "80:80"
+  php:
+    image: xssplatform
+  db:
+    image: mariadb:10.11.7
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+    volumes:
+      - ./db/scripts/:/docker-entrypoint-initdb.d
+      - ./src/html/xssplatform.sql:/xssplatform.sql

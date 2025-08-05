@@ -25,7 +25,10 @@ projects = [
 def main():
     for project in projects:
         print(project)
-        cmd = f'cd {project} && python3 modules/init.py && docker build -t {project} --build-context modules=modules . && cd ..'
-        subprocess.call(cmd, shell = True)
+        if os.path.exists(f'{project}/modules'):
+            cmd = f'cd {project} && python3 modules/init.py && docker build -t {project} --build-context modules=modules . && cd ..'
+        else:
+            cmd = f'cd {project} && docker build -t {project} . && cd ..'
+        subprocess.check_call(cmd, shell = True)
 
 main()

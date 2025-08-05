@@ -1,2 +1,4 @@
 ctf_old
 base/*/Dockerfile
+__pycache__
+images.tar

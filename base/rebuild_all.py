@@ -1,29 +1,22 @@
 #!/usr/bin/python3
 
 import os
-import re
 import subprocess
 
-projects = [
-    'base_nginx',
-    'base_nginx_flask',
-    'base_flask',
-    'base_flask_gmpy2',
-    'base_nginx_php_74_gd_mysql',
-    'base_docker_compose_app',
-    'base_xssbot',
-    # 以上是依赖第三方镜像的
-    'base_nginx_php_74',
-    'base_nginx_php_74_atheos',
-    'base_nginx_php_74_atheos_judge',
-    'base_nginx_php_74_mysql',
-    'base_nginx_php_74_mysql_atheos',
-    'base_nginx_php_74_mysql_atheos_phpmyadmin',
-    'base_nginx_php_74_mysql_atheos_judge',
-]
+def getProjectIgnoreList():
+    filename = '.problemignore'
+    if not os.path.exists(filename):
+        return []
+    with open(filename) as f:
+        return [line.strip() for line in f.readlines()]
 
 def main():
-    for project in projects:
+    projectIngoreList = getProjectIgnoreList()
+    for project in os.listdir('.'):
+        if not os.path.isdir(project):
+            continue
+        if project in projectIngoreList:
+            continue
         print(project)
         if os.path.exists(f'{project}/modules'):
             cmd = f'cd {project} && python3 modules/init.py && docker build -t {project} --build-context modules=modules . && cd ..'

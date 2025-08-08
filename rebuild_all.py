@@ -56,7 +56,7 @@ def buildNormalProblems():
             if not isProblemStart(dirname):
                 continue
             tag = f'{dirname}_{subdirname}'
-            cmd = f'cd {path}; docker build -t {tag} .; cd -'
+            cmd = f'cd {path} && docker build -t {tag} . && cd -'
             print(tag)
             subprocess.check_call(cmd, shell = True)
             ret.append(tag)
@@ -68,13 +68,13 @@ def buildLearnProblems():
     for subdirname in os.listdir('learn'):
         if subdirname in projectIngoreList:
             continue
-        if not isProblemStart(dirname):
+        if not isProblemStart(subdirname):
             continue
         path = f'learn/{subdirname}'
         if not os.path.isdir(path):
             continue
         tag = subdirname
-        cmd = f'cd {path}; docker build -t {tag} .; cd -'
+        cmd = f'cd {path} && docker build -t {tag} . && cd -'
         print(tag)
         subprocess.check_call(cmd, shell = True)
         ret.append(tag)
@@ -95,7 +95,7 @@ def buildGameProblems():
             if not os.path.isdir(problemPath):
                 continue
             tag = f'{game}_{problem}'
-            cmd = f'cd {problemPath}; docker build -t {tag} .; cd -'
+            cmd = f'cd {problemPath} && docker build -t {tag} . && cd -'
             print(tag)
             subprocess.check_call(cmd, shell = True)
             ret.append(tag)
@@ -105,11 +105,13 @@ def buildLearnXssplatform():
     ret = []
 
     for tag in ['nginx:1.27', 'mariadb:10']:
-        cmd = 'docker pull {tag}'
+        print(f'pull {tag} ...')
+        cmd = f'docker pull {tag}'
+        subprocess.check_call(cmd, shell = True)
         ret.append(tag)
 
     tag = 'php_for_learn_xssplatform'
-    cmd = 'cd learn/learn_xssplatform/src; docker build -t {tag} .; cd -'
+    cmd = f'cd learn/learn_xssplatform/src && docker build -t {tag} . && cd -'
     print(tag)
     subprocess.check_call(cmd, shell = True)
     ret.append(tag)
@@ -122,6 +124,12 @@ def main():
     images.extend(buildLearnProblems())
     images.extend(buildLearnXssplatform())
     images.extend(buildGameProblems())
-    print('\n'.join(images))
+    allImages = ' '.join(images)
+    print(allImages)
+
+    print('save images to images.tar ...')
+    cmd = f'docker save -o images.tar {allImages}'
+    subprocess.check_call(cmd, shell = True)
+    print('done')
 
 main()

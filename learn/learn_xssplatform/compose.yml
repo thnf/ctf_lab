@@ -1,6 +1,6 @@
 services:
   web:
-    image: nginx
+    image: nginx:1.27
     container_name: xssplatform_nginx
     restart: always
     volumes:
@@ -9,7 +9,7 @@ services:
     ports:
       - "60001:80"
   php:
-    build: ./src
+    image: php_for_learn_xssplatform
     restart: always
     container_name: xssplatform_php
   db:

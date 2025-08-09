@@ -1,0 +1,3 @@
+name: 2_sqli-labs
+desc: "sql注入学习平台；  \n/phpmyadmin可以访问phpmyadmin工具，方便查看数据库数据，执行SQL语句，密码名和密码都是root  \nflag在/flag中"
+memory: 128

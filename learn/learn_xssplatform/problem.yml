@@ -1,0 +1,3 @@
+name: 4_xssplatform
+desc: "请访问60001端口的服务，若无法访问，请联系管理员启动"
+type: static

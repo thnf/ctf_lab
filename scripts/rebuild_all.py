@@ -1,19 +1,12 @@
 #!/usr/bin/python3
 
 import os
-import re
 import subprocess
-
-def getProjectIgnoreList(dirpath):
-    filename = os.path.join(dirpath, '.problemignore')
-    if not os.path.exists(filename):
-        return []
-    with open(filename) as f:
-        return [line.strip() for line in f.readlines()]
+import . utils as UTILS
 
 def buildBase():
     ret = []
-    projectIngoreList = getProjectIgnoreList('base')
+    projectIngoreList = UTILS.getProjectIgnoreList('base')
     for project in os.listdir('base'):
         if not os.path.isdir(f'base/{project}'):
             continue
@@ -28,32 +21,18 @@ def buildBase():
         ret.append(project)
     return ret
 
-pattern = re.compile(r'(\d|[a-z]\d)_')
-# 判断name是否是以"数字_"开头或"字母_"开头
-def isProblemStart(name: str):
-    return pattern.match(name)
-
-# docker build的tag
-def getDockerBuildTag():
-    cwd = os.getcwd()
-    head, part2 = os.path.split(cwd)
-    if not isProblemStart(part2): return part2
-    head, part1 = os.path.split(head)
-    if not isProblemStart(part1): return part2
-    return f'{part1}_{part2}'
-
 def buildNormalProblems():
     ret = []
     for dirname in os.listdir('.'):
         if not os.path.isdir(dirname):
             continue
-        if not isProblemStart(dirname):
+        if not UTILS.isProblemStart(dirname):
             continue
         for subdirname in os.listdir(dirname):
             path = f'{dirname}/{subdirname}'
             if not os.path.isdir(path):
                 continue
-            if not isProblemStart(dirname):
+            if not UTILS.isProblemStart(dirname):
                 continue
             tag = f'{dirname}_{subdirname}'
             cmd = f'cd {path} && docker build -t {tag} . && cd -'
@@ -64,11 +43,11 @@ def buildNormalProblems():
 
 def buildLearnProblems():
     ret = []
-    projectIngoreList = getProjectIgnoreList('learn')
+    projectIngoreList = UTILS.getProjectIgnoreList('learn')
     for subdirname in os.listdir('learn'):
         if subdirname in projectIngoreList:
             continue
-        if not isProblemStart(subdirname):
+        if not UTILS.isProblemStart(subdirname):
             continue
         path = f'learn/{subdirname}'
         if not os.path.isdir(path):
@@ -83,13 +62,13 @@ def buildLearnProblems():
 def buildGameProblems():
     ret = []
     for game in os.listdir('games'):
-        if not isProblemStart(game):
+        if not UTILS.isProblemStart(game):
             continue
         gamePath = f'games/{game}'
         if not os.path.isdir(gamePath):
             continue
         for problem in os.listdir(gamePath):
-            if not isProblemStart(problem):
+            if not UTILS.isProblemStart(problem):
                 continue
             problemPath = f'{gamePath}/{problem}'
             if not os.path.isdir(problemPath):

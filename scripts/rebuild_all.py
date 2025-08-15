@@ -21,46 +21,30 @@ def buildBase():
         ret.append(project)
     return ret
 
-def buildNormalProblems():
+def buildNormalProblems(homeDir: str):
     ret = []
-    for dirname in os.listdir('.'):
-        if not os.path.isdir(dirname):
-            continue
+    for dirname in os.listdir(homeDir):
         if not UTILS.isProblemStart(dirname):
             continue
-        projectIngoreList = UTILS.getProjectIgnoreList(dirname)
-        for subdirname in os.listdir(dirname):
-            path = f'{dirname}/{subdirname}'
+        gamePath = os.path.join(homeDir, dirname)
+        if not os.path.isdir(gamePath):
+            continue
+        projectIngoreList = UTILS.getProjectIgnoreList(gamePath)
+        for subdirname in os.listdir(gamePath):
+            path = os.path.join(gamePath, subdirname)
             if subdirname in projectIngoreList:
                 continue
             if not os.path.isdir(path):
                 continue
             if not UTILS.isProblemStart(subdirname):
                 continue
-            tag = f'{dirname}_{subdirname}'
-            cmd = f'cd {path} && docker build -t {tag} . && cd -'
-            print(tag)
-            subprocess.check_call(cmd, shell = True)
-            ret.append(tag)
-    return ret
-
-def buildGameProblems():
-    ret = []
-    for game in os.listdir('games'):
-        if not UTILS.isProblemStart(game):
-            continue
-        gamePath = f'games/{game}'
-        if not os.path.isdir(gamePath):
-            continue
-        for problem in os.listdir(gamePath):
-            if not UTILS.isProblemStart(problem):
-                continue
-            problemPath = f'{gamePath}/{problem}'
-            if not os.path.isdir(problemPath):
-                continue
-            tag = f'{game}_{problem}'
-            cmd = f'cd {problemPath} && docker build -t {tag} . && cd -'
-            print(tag)
+            if os.path.exists(os.path.join(path, 'build.sh')):
+                cmd = f'cd {path} && bash ./build.sh && cd -'
+                print('build...')
+            else:
+                tag = f'{dirname}_{subdirname}'
+                cmd = f'cd {path} && docker build -t {tag} . && cd -'
+                print(tag)
             subprocess.check_call(cmd, shell = True)
             ret.append(tag)
     return ret
@@ -84,9 +68,9 @@ def buildLearnXssplatform():
 def main():
     images = []
     images.extend(buildBase())
-    images.extend(buildNormalProblems())
+    images.extend(buildNormalProblems('.'))
     images.extend(buildLearnXssplatform())
-    images.extend(buildGameProblems())
+    images.extend(buildNormalProblems('games'))
     allImages = ' '.join(images)
     print(allImages)
 

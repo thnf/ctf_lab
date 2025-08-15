@@ -28,8 +28,11 @@ def buildNormalProblems():
             continue
         if not UTILS.isProblemStart(dirname):
             continue
+        projectIngoreList = UTILS.getProjectIgnoreList(dirname)
         for subdirname in os.listdir(dirname):
             path = f'{dirname}/{subdirname}'
+            if subdirname in projectIngoreList:
+                continue
             if not os.path.isdir(path):
                 continue
             if not UTILS.isProblemStart(dirname):
@@ -39,24 +42,6 @@ def buildNormalProblems():
             print(tag)
             subprocess.check_call(cmd, shell = True)
             ret.append(tag)
-    return ret
-
-def buildLearnProblems():
-    ret = []
-    projectIngoreList = UTILS.getProjectIgnoreList('learn')
-    for subdirname in os.listdir('learn'):
-        if subdirname in projectIngoreList:
-            continue
-        if not UTILS.isProblemStart(subdirname):
-            continue
-        path = f'learn/{subdirname}'
-        if not os.path.isdir(path):
-            continue
-        tag = subdirname
-        cmd = f'cd {path} && docker build -t {tag} . && cd -'
-        print(tag)
-        subprocess.check_call(cmd, shell = True)
-        ret.append(tag)
     return ret
 
 def buildGameProblems():
@@ -90,7 +75,7 @@ def buildLearnXssplatform():
         ret.append(tag)
 
     tag = 'php_for_learn_xssplatform'
-    cmd = f'cd learn/learn_xssplatform/src && docker build -t {tag} . && cd -'
+    cmd = f'cd zz_learn/xssplatform/src && docker build -t {tag} . && cd -'
     print(tag)
     subprocess.check_call(cmd, shell = True)
     ret.append(tag)
@@ -100,7 +85,6 @@ def main():
     images = []
     images.extend(buildBase())
     images.extend(buildNormalProblems())
-    images.extend(buildLearnProblems())
     images.extend(buildLearnXssplatform())
     images.extend(buildGameProblems())
     allImages = ' '.join(images)

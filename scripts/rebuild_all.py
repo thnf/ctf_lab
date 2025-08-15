@@ -38,7 +38,7 @@ def buildNormalProblems(homeDir: str):
                 continue
             if not UTILS.isProblemStart(subdirname):
                 continue
-            if os.path.exists(os.path.join(path, 'build.sh')):
+            if os.path.exists(os.path.join(path, 'build.sh')) and subdirname.endswith('_sysbox_runc'):
                 cmd = f'cd {path} && bash ./build.sh && cd -'
                 print('build...')
             else:

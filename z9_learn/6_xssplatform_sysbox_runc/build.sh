@@ -1,6 +1,6 @@
 set -euo pipefail
 
-IMAGE_NAME=learn_xssplatform_sysbox_runc
+IMAGE_NAME=z9_learn_6_xssplatform_sysbox_runc
 CONTAINER_NAME=temp_container
 
 echo 'build temp image...'

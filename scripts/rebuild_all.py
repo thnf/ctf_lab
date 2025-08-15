@@ -35,7 +35,7 @@ def buildNormalProblems():
                 continue
             if not os.path.isdir(path):
                 continue
-            if not UTILS.isProblemStart(dirname):
+            if not UTILS.isProblemStart(subdirname):
                 continue
             tag = f'{dirname}_{subdirname}'
             cmd = f'cd {path} && docker build -t {tag} . && cd -'

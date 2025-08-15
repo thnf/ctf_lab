@@ -14,8 +14,8 @@ RUN cp /tmp/docker-php.conf /etc/apache2/conf-available/docker-php.conf &&\
 
 # install git && php ext
 RUN apt-get update && \
-    apt-get install -y libgd-dev &&\
-    apt-get install -y git &&\
+    apt-get install -y --allow-unauthenticated libgd-dev &&\
+    apt-get install -y --allow-unauthenticated git &&\
     docker-php-ext-install gd &&\
     docker-php-ext-enable gd &&\
     docker-php-ext-install exif &&\

@@ -75,7 +75,7 @@ def buildLearnXssplatform():
         ret.append(tag)
 
     tag = 'php_for_learn_xssplatform'
-    cmd = f'cd zz_learn/xssplatform/src && docker build -t {tag} . && cd -'
+    cmd = f'cd z9_learn/xssplatform/src && docker build -t {tag} . && cd -'
     print(tag)
     subprocess.check_call(cmd, shell = True)
     ret.append(tag)

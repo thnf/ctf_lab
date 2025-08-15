@@ -1,6 +1,6 @@
 games:
   - name: 学习用环境
-    dir: zz_learn
+    dir: z9_learn
   - name: 0.信息收集
     dir: 0_source
   - name: 1.Web基础

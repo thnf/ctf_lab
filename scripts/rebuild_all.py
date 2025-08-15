@@ -2,7 +2,7 @@
 
 import os
 import subprocess
-import . utils as UTILS
+import utils as UTILS
 
 def buildBase():
     ret = []

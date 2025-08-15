@@ -1,10 +1,13 @@
+#!/usr/bin/python3
+import os
 import getpass
 import requests
 import datetime
 import random
-from . import utils as UTILS
+import argparse
+import utils as UTILS
 
-HOST = 'http://138.159.246.128'
+HOST = 'http://139.159.246.128'
 
 session = requests.Session()
 
@@ -12,8 +15,14 @@ session = requests.Session()
 def login():
     endpoint = '/api/account/login'
     url = HOST + endpoint
-    username = input('username: ')
-    password = getpass.getpass('password: ')
+    if os.path.exists('.account'):
+        with open('.account', 'r') as f:
+            lines = f.readlines()
+            username = lines[0].strip()
+            password = lines[1].strip()
+    else:
+        username = input('username: ')
+        password = getpass.getpass('password: ')
     data = {
         'userName': username,
         'password': password,
@@ -21,12 +30,19 @@ def login():
     resp = session.post(url, json = data)
     assert resp.status_code == 200, 'login failed'
 
+# 获取所有比赛
+def getAllGames() -> list[dict]:
+    endpoint = '/api/edit/games?count=100&skip=0'
+    url = HOST + endpoint
+    resp = session.get(url)
+    return resp.json()['data']
+
 # 新增比赛
 def newGame(title: str) -> dict:
     endpoint = '/api/edit/games'
     url = HOST + endpoint
-    utcnow = datetime.datetime.utcnow()
-    end = utcnow + datetime.timedelta(days = 365)
+    utcnow = datetime.datetime.now(datetime.UTC)
+    end = utcnow + datetime.timedelta(days = 365*10) # 10年有效期
     data = {
         'title': title,
         'start': utcnow.isoformat(),
@@ -42,7 +58,7 @@ def setupGame(gameInfo: dict):
     url = HOST + endpoint
     gameInfo.update({
         'hidden': False, # 显示
-        'acceptWithoutReview': False, # 不需要审批进入比赛
+        'acceptWithoutReview': True, # 不需要审批进入比赛
         'teamMemberCountLimit': 1, # 只能单人组队
         'containerCountLimit': 1, # 只能开一个容器
         'practiceMode': True, # 比赛后可以练习
@@ -52,27 +68,27 @@ def setupGame(gameInfo: dict):
     assert resp.status_code == 200, 'setup game failed'
 
 # 为某个比赛添加题目
-def addChallengeForGame(gameId: int, title: str, tag = 'Web', type = 'DynamicContainer') -> dict:
+def addChallengeForGame(gameId: int, title: str, tag, challengeType) -> dict:
     endpoint = f'/api/edit/games/{gameId}/challenges'
     url = HOST + endpoint
     data = {
         'title': title,
         'tag': tag,
-        'type': type,
+        'type': challengeType,
     }
     resp = session.post(url, json = data)
     return resp.json()
 
 # 编辑某个题目
-def editChallengeForGame(info: dict, gameId: int):
+def editChallengeForGame(gameId: int, info: dict, config: dict):
     info['isEnabled'] = True
-    image = info.get('image', None)
+    image = config.get('image', None)
     if image is not None:
         info['containerImage'] = image
-    desc = info.get('desc', None)
+    desc = config.get('desc', None)
     if desc is not None:
         info['content'] = desc
-    memory = info.get('memory', None)
+    memory = config.get('memory', None)
     if memory is not None:
         info['memoryLimit'] = memory
     challengeId = info['id']
@@ -81,15 +97,60 @@ def editChallengeForGame(info: dict, gameId: int):
     resp = session.put(url, json = info)
     assert resp.status_code == 200
 
-def count2str(count: int) -> str:
-    assert count < 100
-    if count < 10: return str(count)
-    part1 = chr(ord('a') + count // 10 - 1)
-    part2 = count % 10
-    return f'{part1}{part2}'
+# 添加所有题目
+def addAll():
+    games = UTILS.readGames('games.yml')
+    for game in games:
+        name = game['name']
+        print(f'添加比赛: {name}')
+        gameInfo = newGame(name)
+        setupGame(gameInfo)
+        gameId = gameInfo['id']
+
+        gameDir = game.get('dir', None)
+        problems = []
+        if gameDir:
+            problems.extend(UTILS.getProblemsForDir(gameDir))
+        problemDirs = game.get('problem_dirs', None)
+        if problemDirs:
+            for problemDir in problemDirs:
+                problems.append(UTILS.getProblemForDir(problemDir))
+
+        for problem in problems:
+            title = problem['name']
+            tag = problem.get('tag', 'Web')
+            problemType = problem.get('type', 'DynamicContainer')
+            print(f'添加题目: {title}')
+            info = addChallengeForGame(gameId, title, tag, problemType)
+            editChallengeForGame(gameId, info, problem)
+
+# 删除一个比赛
+def deleteGame(gameId: str):
+    endpoint = f'/api/edit/games/{gameId}'
+    url = HOST + endpoint
+    resp = session.delete(url)
+    # 忽略删除失败的
+    # assert resp.status_code == 200, f'delete game failed: {gameId}'
+
+# 清空所有比赛
+def clearAll():
+    games = getAllGames()
+    for game in games:
+        gameId = game['id']
+        deleteGame(gameId)
 
 def main():
+    parser = argparse.ArgumentParser(description = '题库管理器')
+    parser.add_argument('--clear', '-c', action = 'store_true',
+                        default = True, help = '是否清除所有题库')
+    args = parser.parse_args()
+
     print('登录中...')
     login()
+    print('登录成功')
+
+    if args.clear:
+        clearAll()
+    addAll()
 
 main()

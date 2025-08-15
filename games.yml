@@ -1,6 +1,6 @@
 games:
   - name: 学习用环境
-    dir: learn
+    dir: zz_learn
   - name: 0.信息收集
     dir: 0_source
   - name: 1.Web基础
@@ -55,4 +55,4 @@ games:
       - z0_extra/1_sqlmap/
       - z0_extra/2_sql_num/
   - name: 信息安全数学基础
-    dir: z0_extra
+    dir: z1_crypto

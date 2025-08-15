@@ -81,7 +81,6 @@ def addChallengeForGame(gameId: int, title: str, tag, challengeType) -> dict:
 
 # 编辑某个题目
 def editChallengeForGame(gameId: int, info: dict, config: dict):
-    info['isEnabled'] = True
     image = config.get('image', None)
     if image is not None:
         info['containerImage'] = image
@@ -95,6 +94,15 @@ def editChallengeForGame(gameId: int, info: dict, config: dict):
     endpoint = f'/api/edit/games/{gameId}/challenges/{challengeId}'
     url = HOST + endpoint
     resp = session.put(url, json = info)
+    assert resp.status_code == 200
+    return resp.json()
+
+# 开启某个题目
+def enableChallengeForGame(gameId: int, info: dict):
+    challengeId = info['id']
+    endpoint = f'/api/edit/games/{gameId}/challenges/{challengeId}'
+    url = HOST + endpoint
+    resp = session.put(url, json = {'isEnabled': True})
     assert resp.status_code == 200
 
 # 添加所有题目
@@ -122,7 +130,8 @@ def addAll():
             problemType = problem.get('type', 'DynamicContainer')
             print(f'添加题目: {title}')
             info = addChallengeForGame(gameId, title, tag, problemType)
-            editChallengeForGame(gameId, info, problem)
+            info = editChallengeForGame(gameId, info, problem)
+            enableChallengeForGame(gameId, info)
 
 # 删除一个比赛
 def deleteGame(gameId: str):

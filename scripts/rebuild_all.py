@@ -106,7 +106,7 @@ def main():
         print('save images to images.tar ...')
         now = datetime.now()
         timeStr = now.strftime("%Y%m%d_%H%M%S")
-        cmd = f'docker save -o images{timeStr}.tar {allImages}'
+        cmd = f'docker save -o images_{timeStr}.tar {allImages}'
         subprocess.check_call(cmd, shell = True)
         print('done')
 

@@ -1,5 +1,5 @@
 ctf_old
 base/*/Dockerfile
 __pycache__
-images_*.tar
+images_*.tar.xz
 .account

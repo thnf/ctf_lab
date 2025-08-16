@@ -2,6 +2,7 @@
 
 import os
 import subprocess
+import argparse
 import utils as UTILS
 
 def buildBase():
@@ -21,7 +22,7 @@ def buildBase():
         ret.append(project)
     return ret
 
-def buildNormalProblems(homeDir: str):
+def buildNormalProblems(homeDir: str, no_sysbox_build: bool):
     ret = []
     for dirname in os.listdir(homeDir):
         if not UTILS.isProblemStart(dirname):
@@ -39,6 +40,8 @@ def buildNormalProblems(homeDir: str):
             if not UTILS.isProblemStart(subdirname):
                 continue
             if os.path.exists(os.path.join(path, 'build.sh')) and subdirname.endswith('_sysbox_runc'):
+                if no_sysbox_build:
+                    continue
                 cmd = f'cd {path} && bash ./build.sh && cd -'
                 print('build...')
             else:
@@ -65,18 +68,43 @@ def buildLearnXssplatform():
     ret.append(tag)
     return ret
 
+def buildMyGZCTF():
+    ret = []
+
+    for tag in ['postgres:17.2-alpine', 'redis:8.0-M02-alpine']:
+        print(f'pull {tag} ...')
+        cmd = f'docker pull {tag}'
+        subprocess.check_call(cmd, shell = True)
+        ret.append(tag)
+
+    tag = 'xiangxw/mygzctf-v0.24.0-patch.1'
+    cmd = f'cd ../mygzctf/src && docker build -t {tag} . && cd -'
+    print(tag)
+    subprocess.check_call(cmd, shell = True)
+    ret.append(tag)
+    return ret
+
 def main():
+    parser = argparse.ArgumentParser(description = '容器镜像构建工具')
+    parser.add_argument('--no_sysbox_build', action = 'store_true',
+                        default = False, help = '不构建sysbox的容器镜像(默认会执行build.sh进行构建)')
+    parser.add_argument('--no_export', action = 'store_true',
+                        default = False, help = '不导出容器镜像(默认会导出所有容器镜像到images.tar)')
+    args = parser.parse_args()
+
     images = []
     images.extend(buildBase())
-    images.extend(buildNormalProblems('.'))
+    images.extend(buildNormalProblems('.', args.no_sysbox_build))
+    images.extend(buildNormalProblems('games', args.no_sysbox_build))
     images.extend(buildLearnXssplatform())
-    images.extend(buildNormalProblems('games'))
+    images.extend(buildMyGZCTF())
     allImages = ' '.join(images)
     print(allImages)
 
-    print('save images to images.tar ...')
-    cmd = f'docker save -o images.tar {allImages}'
-    subprocess.check_call(cmd, shell = True)
-    print('done')
+    if not args.no_export:
+        print('save images to images.tar ...')
+        cmd = f'docker save -o images.tar {allImages}'
+        subprocess.check_call(cmd, shell = True)
+        print('done')
 
 main()

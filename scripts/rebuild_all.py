@@ -3,6 +3,7 @@
 import os
 import subprocess
 import argparse
+import datetime
 import utils as UTILS
 
 def buildBase():
@@ -103,7 +104,9 @@ def main():
 
     if not args.no_export:
         print('save images to images.tar ...')
-        cmd = f'docker save -o images.tar {allImages}'
+        now = datetime.now()
+        timeStr = now.strftime("%Y%m%d_%H%M%S")
+        cmd = f'docker save -o images{timeStr}.tar {allImages}'
         subprocess.check_call(cmd, shell = True)
         print('done')
 

@@ -5,9 +5,10 @@ import requests
 import datetime
 import random
 import argparse
+import subprocess
 import utils as UTILS
 
-HOST = 'http://139.159.246.128'
+HOST = 'http://localhost'
 
 session = requests.Session()
 
@@ -21,8 +22,13 @@ def login():
             username = lines[0].strip()
             password = lines[1].strip()
     else:
-        username = input('username: ')
-        password = getpass.getpass('password: ')
+        cmd = '''grep GZCTF_ADMIN_PASSWORD ../ctf_server/compose.yml|cut -d '"' -f 2|cut -d '=' -f 2'''
+        password = subprocess.check_output(cmd).strip()
+        if password:
+            username = 'Admin'
+        else:
+            username = input('username: ')
+            password = getpass.getpass('password: ')
     data = {
         'userName': username,
         'password': password,

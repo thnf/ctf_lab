@@ -23,7 +23,7 @@ def login():
             password = lines[1].strip()
     else:
         cmd = '''grep GZCTF_ADMIN_PASSWORD ../ctf_server/compose.yml|cut -d '"' -f 2|cut -d '=' -f 2'''
-        password = subprocess.check_output(cmd).strip()
+        password = subprocess.check_output(cmd, shell = True, text = True).strip()
         if password:
             username = 'Admin'
         else:

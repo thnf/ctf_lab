@@ -101,6 +101,10 @@ def main():
     images.extend(buildLearnXssplatform())
     images.extend(buildMyGZCTF())
     allImages = ' '.join(images)
+
+    # 将allImages写入文件，每个名称一行
+    with open('all_images.txt', 'w') as f:
+        f.write('\n'.join(images))
     print(allImages)
 
     if not args.no_export:

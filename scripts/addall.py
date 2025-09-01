@@ -8,9 +8,17 @@ import argparse
 import subprocess
 import utils as UTILS
 
-HOST = 'http://localhost'
-
 session = requests.Session()
+
+# 从port.txt中读取端口号
+def getPort():
+    if os.path.exists('port.txt'):
+        with open('port.txt', 'r') as f:
+            return f.read().strip()
+    else:
+        return '9002'
+
+HOST = f'http://localhost:{getPort()}'
 
 # 登录
 def login():

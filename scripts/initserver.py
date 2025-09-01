@@ -33,6 +33,10 @@ def genComposeConfig(serverDir: str, ADMIN_PASSWORD: str, DB_PASSWORD: str, PORT
                       .replace('PORT_TODO', PORT)
     with open(os.path.join(serverDir, 'compose.yml'), 'w') as f:
         f.write(content)
+    
+    # 保存端口号到port.txt
+    with open('port.txt', 'w') as f:
+        f.write(PORT)
 
 def main():
     serverDir = os.path.join('..', getServerDir())

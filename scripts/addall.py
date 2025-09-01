@@ -55,7 +55,7 @@ def getAllGames() -> list[dict]:
 def newGame(title: str) -> dict:
     endpoint = '/api/edit/games'
     url = HOST + endpoint
-    utcnow = datetime.datetime.now(datetime.UTC)
+    utcnow = datetime.datetime.now(datetime.timezone.utc)
     end = utcnow + datetime.timedelta(days = 365*10) # 10年有效期
     data = {
         'title': title,

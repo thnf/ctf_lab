@@ -40,13 +40,14 @@ def buildNormalProblems(homeDir: str, no_sysbox_build: bool):
                 continue
             if not UTILS.isProblemStart(subdirname):
                 continue
+            tag = f'{dirname}_{subdirname}'
             if os.path.exists(os.path.join(path, 'build.sh')) and subdirname.endswith('_sysbox_runc'):
                 if no_sysbox_build:
+                    ret.append(tag)
                     continue
                 cmd = f'cd {path} && bash ./build.sh && cd -'
                 print('build...')
             else:
-                tag = f'{dirname}_{subdirname}'
                 cmd = f'cd {path} && docker build -t {tag} . && cd -'
                 print(tag)
             subprocess.check_call(cmd, shell = True)

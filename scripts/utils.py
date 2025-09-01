@@ -1,6 +1,8 @@
 import os
 import re
 import yaml
+import secrets
+import string
 
 # 获取某个题目目录对应的容器镜像tag
 def getImageTag(dirpath: str):
@@ -77,3 +79,27 @@ def count2str(count: int) -> str:
     part1 = chr(ord('a') + count // 10 - 1)
     part2 = count % 10
     return f'{part1}{part2}'
+
+def generatePassword(withSpecial = False):
+    # 定义各类字符
+    digits = string.digits
+    lowercase = string.ascii_lowercase
+    uppercase = string.ascii_uppercase
+    special = '!@#$%&*()?'
+
+    # 从每类字符中随机选择所需数量的字符
+    password_digits = [secrets.choice(digits) for _ in range(8)]
+    password_lower = [secrets.choice(lowercase) for _ in range(8)]
+    password_upper = [secrets.choice(uppercase) for _ in range(8)]
+
+    # 合并所有字符
+    password = password_digits + password_lower + password_upper
+    if withSpecial:
+        password_special = [secrets.choice(special) for _ in range(3)]
+        password += password_special
+
+    # 打乱字符顺序
+    secrets.SystemRandom().shuffle(password)
+
+    # 转换为字符串
+    return ''.join(password)

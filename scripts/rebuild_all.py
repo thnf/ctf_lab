@@ -49,9 +49,10 @@ def buildNormalProblems(homeDir: str):
                     for line in lines:
                         name = line.strip()
                         imagePath = os.path.join(path, 'app', name)
-                        cmd = f'cd {imagePath} && docker build -t {name} . && cd -'
-                        print(f'build {name} ...')
-                        subprocess.check_call(cmd, shell = True)
+                        if os.path.exists(imagePath):
+                            cmd = f'cd {imagePath} && docker build -t {name} . && cd -'
+                            print(f'build {name} ...')
+                            subprocess.check_call(cmd, shell = True)
                         ret.append(name) # 将依赖的容器镜像打包
             # 单容器项目
             else:
@@ -60,22 +61,6 @@ def buildNormalProblems(homeDir: str):
                 print(f'build {tag} ...')
                 subprocess.check_call(cmd, shell = True)
                 ret.append(tag)
-    return ret
-
-def buildLearnXssplatform():
-    ret = []
-
-    for tag in ['nginx:1.27', 'mariadb:10.11']:
-        print(f'pull {tag} ...')
-        cmd = f'docker pull {tag}'
-        subprocess.check_call(cmd, shell = True)
-        ret.append(tag)
-
-    tag = 'php_for_learn_xssplatform'
-    cmd = f'cd z9_learn/xssplatform/src && docker build -t {tag} . && cd -'
-    print(tag)
-    subprocess.check_call(cmd, shell = True)
-    ret.append(tag)
     return ret
 
 def buildMyGZCTF():
@@ -104,7 +89,6 @@ def main():
     images.extend(buildBase())
     images.extend(buildNormalProblems('.'))
     images.extend(buildNormalProblems('games'))
-    images.extend(buildLearnXssplatform())
     images.extend(buildMyGZCTF())
     images.sort()
     allImages = ' '.join(images)

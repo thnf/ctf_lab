@@ -1,4 +1,4 @@
-FROM alpine:3.20
+FROM alpine:3.21
 COPY files /tmp/files
 RUN mv /tmp/files/entrypoint.sh / && chmod +x /entrypoint.sh && \
     mv /tmp/files/flag.sh / && \

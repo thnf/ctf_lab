@@ -106,6 +106,7 @@ def main():
     images.extend(buildNormalProblems('games'))
     images.extend(buildLearnXssplatform())
     images.extend(buildMyGZCTF())
+    images.sort()
     allImages = ' '.join(images)
 
     # 将allImages写入文件，每个名称一行

@@ -99,10 +99,11 @@ def main():
     print(allImages)
 
     if not args.no_export:
-        print('save images to images.tar ...')
         now = datetime.datetime.now()
         timeStr = now.strftime("%Y%m%d_%H%M%S")
-        cmd = f'docker save {allImages} | xz -T 0 -z > images_{timeStr}.tar.xz'
+        filename = f'images_{timeStr}.tar.xz'
+        print(f'save images to {filename} ...')
+        cmd = f'docker save {allImages} | xz -T 0 -z > {filename}'
         subprocess.check_call(cmd, shell = True)
         print('done')
 

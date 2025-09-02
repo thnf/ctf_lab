@@ -9,7 +9,7 @@ def readMultiContainers():
 def main():
     items = readMultiContainers()
     for item in items:
-        cmd = f'cd {item} && ./build.sh'
+        cmd = f'cd {item} && bash ./build.sh'
         print(f'run: {cmd}')
         subprocess.check_call(cmd, shell = True)
 

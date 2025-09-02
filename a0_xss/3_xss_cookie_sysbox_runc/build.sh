@@ -4,7 +4,7 @@ IMAGE_NAME=a0_xss_3_xss_cookie_sysbox_runc
 CONTAINER_NAME=temp_container
 
 echo 'save images...'
-docker save -o images.tar base_xssbot base_nginx_php_74_mysql
+docker save -o images.tar web_for_a0_xss_3_xss_cookie xssbot_for_a0_xss_3_xss_cookie
 echo 'done'
 
 echo 'build temp image...'

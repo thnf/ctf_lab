@@ -4,7 +4,7 @@ IMAGE_NAME=8_xxe_4_xxe_sysbox_runc
 CONTAINER_NAME=temp_container
 
 echo 'save images...'
-docker save -o ./images.tar base_nginx_php_74
+docker save -o ./images.tar web1_for_8_xxe_4_xxe web2_for_8_xxe_4_xxe
 echo 'done'
 
 docker build -t base_docker_compose_app_tmp .

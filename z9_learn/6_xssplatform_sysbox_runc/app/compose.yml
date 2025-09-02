@@ -2,16 +2,16 @@ services:
   web:
     image: nginx:1.27
     volumes:
-      - ./src/nginx.conf:/etc/nginx/nginx.conf
-      - ./src/html:/var/www/html
+      - ./xssplatform_for_z9_learn_6_xssplatform/nginx.conf:/etc/nginx/nginx.conf
+      - ./xssplatform_for_z9_learn_6_xssplatform/html:/var/www/html
     ports:
       - "80:80"
   php:
-    image: xssplatform
+    image: xssplatform_for_z9_learn_6_xssplatform
   db:
     image: mariadb:10.11
     environment:
       - MYSQL_ROOT_PASSWORD=root
     volumes:
-      - ./db/scripts/:/docker-entrypoint-initdb.d
-      - ./src/html/xssplatform.sql:/xssplatform.sql
+      - ./xssplatform_for_z9_learn_6_xssplatform/scripts/:/docker-entrypoint-initdb.d
+      - ./xssplatform_for_z9_learn_6_xssplatform/html/xssplatform.sql:/xssplatform.sql

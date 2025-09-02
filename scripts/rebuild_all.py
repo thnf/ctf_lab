@@ -57,7 +57,7 @@ def buildNormalProblems(homeDir: str, no_sysbox_build: bool):
 def buildLearnXssplatform():
     ret = []
 
-    for tag in ['nginx:1.27', 'mariadb:10']:
+    for tag in ['nginx:1.27', 'mariadb:10.11']:
         print(f'pull {tag} ...')
         cmd = f'docker pull {tag}'
         subprocess.check_call(cmd, shell = True)

@@ -121,7 +121,7 @@ def enableChallengeForGame(gameId: int, info: dict):
 
 # 添加所有题目
 def addAll():
-    games = UTILS.readGames('games.yml')
+    games = UTILS.readGames('scripts/files/games.yml')
     for game in games:
         name = game['name']
         print(f'添加比赛: {name}')

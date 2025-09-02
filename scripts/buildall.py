@@ -52,7 +52,10 @@ def buildNormalProblems(homeDir: str):
                         if os.path.exists(imagePath):
                             cmd = f'cd {imagePath} && docker build -t {name} . && cd -'
                             print(f'build {name} ...')
-                            subprocess.check_call(cmd, shell = True)
+                        else:
+                            cmd = f'docker pull {name}'
+                            print(f'pull {name} ...')
+                        subprocess.check_call(cmd, shell = True)
                         ret.append(name) # 将依赖的容器镜像打包
             # 单容器项目
             else:

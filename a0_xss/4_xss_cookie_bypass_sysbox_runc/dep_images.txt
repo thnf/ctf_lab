@@ -1,0 +1,2 @@
+web_for_a0_xss_4_xss_cookie_bypass
+xssbot_for_a0_xss_4_xss_cookie_bypass

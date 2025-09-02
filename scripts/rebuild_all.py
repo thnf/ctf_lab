@@ -23,7 +23,7 @@ def buildBase():
         ret.append(project)
     return ret
 
-def buildNormalProblems(homeDir: str, no_sysbox_build: bool):
+def buildNormalProblems(homeDir: str):
     ret = []
     for dirname in os.listdir(homeDir):
         if not UTILS.isProblemStart(dirname):
@@ -40,18 +40,26 @@ def buildNormalProblems(homeDir: str, no_sysbox_build: bool):
                 continue
             if not UTILS.isProblemStart(subdirname):
                 continue
-            tag = f'{dirname}_{subdirname}'
+            # 多容器项目，需要在部署时执行build.sh脚本来生成镜像
             if os.path.exists(os.path.join(path, 'build.sh')) and subdirname.endswith('_sysbox_runc'):
-                if no_sysbox_build:
-                    ret.append(tag)
-                    continue
-                cmd = f'cd {path} && bash ./build.sh && cd -'
-                print('build...')
+                depPath = os.path.join(path, 'dep_images.txt')
+                if os.path.exists(depPath): # 依赖的容器镜像
+                    with open(depPath) as f:
+                        lines = f.readlines()
+                    for line in lines:
+                        name = line.strip()
+                        imagePath = os.path.join(path, 'app', name)
+                        cmd = f'cd {imagePath} && docker build -t {name} . && cd -'
+                        print(f'build {name} ...')
+                        subprocess.check_call(cmd, shell = True)
+                        ret.append(name) # 将依赖的容器镜像打包
+            # 单容器项目
             else:
+                tag = f'{dirname}_{subdirname}'
                 cmd = f'cd {path} && docker build -t {tag} . && cd -'
-                print(tag)
-            subprocess.check_call(cmd, shell = True)
-            ret.append(tag)
+                print(f'build {tag} ...')
+                subprocess.check_call(cmd, shell = True)
+                ret.append(tag)
     return ret
 
 def buildLearnXssplatform():
@@ -88,16 +96,14 @@ def buildMyGZCTF():
 
 def main():
     parser = argparse.ArgumentParser(description = '容器镜像构建工具')
-    parser.add_argument('--no_sysbox_build', action = 'store_true',
-                        default = False, help = '不构建sysbox的容器镜像(默认会执行build.sh进行构建)')
     parser.add_argument('--no_export', action = 'store_true',
                         default = False, help = '不导出容器镜像(默认会导出所有容器镜像到images.tar)')
     args = parser.parse_args()
 
     images = []
     images.extend(buildBase())
-    images.extend(buildNormalProblems('.', args.no_sysbox_build))
-    images.extend(buildNormalProblems('games', args.no_sysbox_build))
+    images.extend(buildNormalProblems('.'))
+    images.extend(buildNormalProblems('games'))
     images.extend(buildLearnXssplatform())
     images.extend(buildMyGZCTF())
     allImages = ' '.join(images)

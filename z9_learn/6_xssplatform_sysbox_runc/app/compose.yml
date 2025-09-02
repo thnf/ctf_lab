@@ -13,5 +13,5 @@ services:
     environment:
       - MYSQL_ROOT_PASSWORD=root
     volumes:
-      - ./xssplatform_for_z9_learn_6_xssplatform/scripts/:/docker-entrypoint-initdb.d
+      - ./db/scripts/:/docker-entrypoint-initdb.d
       - ./xssplatform_for_z9_learn_6_xssplatform/html/xssplatform.sql:/xssplatform.sql

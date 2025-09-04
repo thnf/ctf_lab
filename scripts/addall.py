@@ -162,6 +162,17 @@ def clearAll():
         gameId = game['id']
         deleteGame(gameId)
 
+# 平台全局配置
+def setupGlobalConfig():
+    endpoint = '/api/admin/config'
+    url = HOST + endpoint
+    resp = session.get(url)
+    assert resp.status_code == 200, 'get global config failed'
+    config = resp.json()
+    config['containerPolicy']['autoDestroyOnLimitReached'] = True
+    session.put(url, json = config)
+    assert resp.status_code == 200, 'setup global config failed'
+
 def main():
     parser = argparse.ArgumentParser(description = '题库管理器')
     parser.add_argument('--clear', '-c', action = 'store_true',
@@ -175,5 +186,8 @@ def main():
     if args.clear:
         clearAll()
     addAll()
+    print('全局配置')
+    setupGlobalConfig()
+    print('配置完成')
 
 main()

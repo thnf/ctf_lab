@@ -45,9 +45,9 @@ def main():
     DB_PASSWORD = UTILS.generatePassword()
     XORKEY = UTILS.generatePassword()
     ENTRY = input('请输入服务器的IP地址：')
-    PORT = input('您想将CTF平台运行在哪个端口？默认是9002端口，使用默认值请直接回车，否则请输入端口号：').strip()
+    PORT = input('您想将CTF平台运行在哪个端口？默认是9001端口，使用默认值请直接回车，否则请输入端口号：').strip()
     if not PORT:
-        PORT = '9002'
+        PORT = '9001'
     ADMIN_PASSWORD = UTILS.generatePassword()
     genAppSettings(serverDir, DB_PASSWORD, XORKEY, ENTRY)
     genComposeConfig(serverDir, ADMIN_PASSWORD, DB_PASSWORD, PORT)

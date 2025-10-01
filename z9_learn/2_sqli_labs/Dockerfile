@@ -13,7 +13,7 @@ RUN rm -rf /var/www/html \
     && cp -rf /tmp/html /var/www/ \
     && mv /tmp/flag.sh /flag.sh \
     && sh -c 'mysqld_safe &' \
-    && sleep 5s \
+    && sleep 15s \
     && sed -i "s/$dbpass =''/$dbpass ='root'/" /var/www/html/sql-connections/db-creds.inc \
     && mysql -e "source /var/www/html/alldb.sql" -uroot -proot \
     && mv /usr/local/etc/php/php.ini-production /usr/local/etc/php/php.ini \

@@ -57,7 +57,7 @@ CTF平台配置目录: {os.path.abspath(serverDir)}'
 请进入CTF平台配置目录运行命令: docker compose up -d
 之后在浏览器访问CTF平台: http://{ENTRY}:{PORT}
 管理员账号Admin，密码: {ADMIN_PASSWORD}
-若忘记密码，可以在CTF平台配置目录中查看compose.yml文中的GZCTF_ADMIN_PASSWORD
+若忘记密码，可以在CTF平台配置目录中查看compose.yml文件中的GZCTF_ADMIN_PASSWORD
 ''')
 
 if __name__ == '__main__':

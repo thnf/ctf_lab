@@ -10,8 +10,13 @@ def main():
     items = readMultiContainers()
     for item in items:
         cmd = f'cd {item} && bash ./build.sh'
-        print(f'run: {cmd}')
-        subprocess.check_call(cmd, shell = True)
+        while True:
+            print(f'run: {cmd}')
+            try:
+                subprocess.check_call(cmd, shell = True)
+                break
+            except subprocess.CalledProcessError as e:
+                print('命令执行失败，将会重新执行')
 
 if __name__ == '__main__':
     main()

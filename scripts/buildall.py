@@ -85,8 +85,8 @@ def buildMyGZCTF():
 
 def main():
     parser = argparse.ArgumentParser(description = '容器镜像构建工具')
-    parser.add_argument('--no_export', action = 'store_true',
-                        default = False, help = '不导出容器镜像(默认会导出所有容器镜像到images.tar)')
+    parser.add_argument('--export', action = 'store_true',
+                        default = False, help = '导出容器镜像(默不会导出所有容器镜像到images.tar.xz)')
     args = parser.parse_args()
 
     images = []
@@ -102,7 +102,7 @@ def main():
         f.write('\n'.join(images))
     print(allImages)
 
-    if not args.no_export:
+    if args.export:
         now = datetime.datetime.now()
         timeStr = now.strftime("%Y%m%d_%H%M%S")
         filename = f'images_{timeStr}_{platform.machine()}.tar.xz'

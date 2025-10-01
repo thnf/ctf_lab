@@ -1,3 +1,5 @@
+修改自第三方的代码（如games目录下的代码）继承第三方的License，其他代码使用MIT License
+
 MIT License
 
 Copyright (c) 2025 xiangxw

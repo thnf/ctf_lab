@@ -1,17 +1,23 @@
 #!/bin/bash
+# 这个脚本用来获取learnctf官方提供的虚拟机的IP地址
 
-# 获取ensp8网卡的IPv4地址
+# 获取virtualbox中ensp8网卡的IPv4地址
 IP_ADDR=$(ip -4 addr show enp0s8 | grep -oP '(?<=inet\s)\d+(\.\d+){3}/\d+' | cut -d '/' -f 1)
+
+# 获取vmware中ens34网卡的IPv4地址
+if [ -n "$IP_ADDR" ]; then
+    IP_ADDR=$(ip -4 addr show ens34 | grep -oP '(?<=inet\s)\d+(\.\d+){3}/\d+' | cut -d '/' -f 1)
+fi
 
 # 检查是否获取到IP地址
 if [ -n "$IP_ADDR" ]; then
-    echo "识别到IP地址是: $IP_ADDR"
-    echo '使用识别到的IP...'
+    echo "IP detected: $IP_ADDR"
+    echo 'use detected IP...'
     sed -i "s/192.168.56.101/$IP_ADDR/" ~/ctf_server/appsettings.json
-    echo '重启CTF平台...'
+    echo 'restart...'
     cd ~/ctf_server
     docker compose restart
-    echo "完成！稍候请访问CTF平台: http://$IP_ADDR"
+    echo "done! please visit http://$IP_ADDR"
 else
-    echo "未能识别到IP地址，退出程序"
+    echo "IP not detected!"
 fi

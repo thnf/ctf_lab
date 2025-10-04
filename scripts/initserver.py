@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 
 import os
+import socket
 import utils as UTILS
 
 def readFile(path: str):
@@ -38,13 +39,31 @@ def genComposeConfig(serverDir: str, ADMIN_PASSWORD: str, DB_PASSWORD: str, PORT
     with open('port.txt', 'w') as f:
         f.write(PORT)
 
+# 郑老师提出的自动获取IP方案
+def getLocalIP():
+    ip = ''
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(('8.8.8.8', 80))
+            ip = s.getsockname()[0]
+    except Exception as e:
+        pass
+    if ip:
+        ret = input(f'自动识别到服务器IP是{ip}，确认使用请直接回车，否则输入正确的IP然后回车: ')
+        ret = ret.strip()
+        if ret:
+            ip = ret
+    if not ip:
+        ip = input('请输入服务器的IP地址:')
+    return ip
+
 def main():
     serverDir = os.path.join('..', getServerDir())
     os.mkdir(serverDir)
 
     DB_PASSWORD = UTILS.generatePassword()
     XORKEY = UTILS.generatePassword()
-    ENTRY = input('请输入服务器的IP地址：')
+    ENTRY = getLocalIP()
     PORT = input('您想将CTF平台运行在哪个端口？默认是9001端口，使用默认值请直接回车，否则请输入端口号：').strip()
     if not PORT:
         PORT = '9001'

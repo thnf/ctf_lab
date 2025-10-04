@@ -5,7 +5,7 @@
 IP_ADDR=$(ip -4 addr show enp0s8 | grep -oP '(?<=inet\s)\d+(\.\d+){3}/\d+' | cut -d '/' -f 1)
 
 # 获取vmware中ens34网卡的IPv4地址
-if [ -n "$IP_ADDR" ]; then
+if [ -z "$IP_ADDR" ]; then
     IP_ADDR=$(ip -4 addr show ens34 | grep -oP '(?<=inet\s)\d+(\.\d+){3}/\d+' | cut -d '/' -f 1)
 fi
 

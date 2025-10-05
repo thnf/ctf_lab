@@ -13,7 +13,7 @@ fi
 if [ -n "$IP_ADDR" ]; then
     echo "IP detected: $IP_ADDR"
     echo 'use detected IP...'
-    sed -i "s/192.168.56.101/$IP_ADDR/" ~/ctf_server/appsettings.json
+    sed -i "s/\"PublicEntry\": \".*\",/\"PublicEntry\": \"$IP_ADDR\",/" ~/ctf_server/appsettings.json
     echo 'restart...'
     cd ~/ctf_server
     docker compose restart

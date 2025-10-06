@@ -10,6 +10,7 @@ services:
       - "PORT_TODO:8080"
     volumes:
       - "./data/files:/app/files"
+      - "./data/learnctf:/learnctf"
       - "./appsettings.json:/app/appsettings.json:ro"
       # - "./kube-config.yaml:/app/kube-config.yaml:ro" # this is required for k8s deployment
       - "/var/run/docker.sock:/var/run/docker.sock" # this is required for docker deployment

@@ -1,0 +1,9 @@
+FROM php:8.4-fpm-alpine
+
+MODULE base
+MODULE alpine_mirror
+MODULE nginx
+MODULE php_runner_for_nginx
+MODULE php_ext_gd
+MODULE mysql
+MODULE php_ext_mysql

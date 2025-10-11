@@ -1,5 +1,5 @@
 apk add --update --no-cache mysql mysql-client && \
-mysql_install_db --user=mysql --datadir=/var/lib/mysql && \
-sh -c 'mysqld_safe &' && \
-sleep 5s && \
-mysqladmin -uroot password 'root'
+mariadb-install-db --user=mysql --datadir=/var/lib/mysql && \
+sh -c 'mariadbd-safe &' && \
+sleep 15s && \
+mariadb-admin -uroot password 'root'

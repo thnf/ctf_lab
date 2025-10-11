@@ -18,6 +18,14 @@ def getPort():
     else:
         return '9002'
 
+# 从serverdir.txt中读取端口号
+def getServerDir():
+    if os.path.exists('serverdir.txt'):
+        with open('serverdir.txt', 'r') as f:
+            return f.read().strip()
+    else:
+        return 'ctf_server'
+
 HOST = f'http://localhost:{getPort()}'
 
 # 登录
@@ -30,7 +38,7 @@ def login():
             username = lines[0].strip()
             password = lines[1].strip()
     else:
-        cmd = '''grep GZCTF_ADMIN_PASSWORD ../ctf_server/compose.yml|cut -d '"' -f 2|cut -d '=' -f 2'''
+        cmd = f'''grep GZCTF_ADMIN_PASSWORD ../{getServerDir()}/compose.yml|cut -d '"' -f 2|cut -d '=' -f 2'''
         password = subprocess.check_output(cmd, shell = True, text = True).strip()
         if password:
             username = 'Admin'

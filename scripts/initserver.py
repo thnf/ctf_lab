@@ -58,8 +58,12 @@ def getLocalIP():
     return ip
 
 def main():
-    serverDir = os.path.join('..', getServerDir())
+    serverName = getServerDir()
+    serverDir = os.path.join('..', serverName)
     os.mkdir(serverDir)
+    # 保存服务器目录名到serverdir.txt
+    with open('serverdir.txt', 'w') as f:
+        f.write(serverName)
 
     DB_PASSWORD = UTILS.generatePassword()
     XORKEY = UTILS.generatePassword()

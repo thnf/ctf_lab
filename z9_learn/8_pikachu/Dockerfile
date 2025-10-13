@@ -5,7 +5,7 @@ ENV RECORD_NGINX_LOG=0
 ARG PHPMYADMIN_FILENAME=phpMyAdmin-5.2.3-all-languages
 
 COPY ./pikachu /tmp/pikachu
-COPY --from=download $PHPMYADMIN_FILENAME.zip /tmp/pikachu
+COPY --from=download web/$PHPMYADMIN_FILENAME.zip /tmp/pikachu
 RUN rm -rf /var/www/html \
     && unzip /tmp/pikachu/$PHPMYADMIN_FILENAME.zip -d /tmp/pikachu \
     && mv /tmp/pikachu/$PHPMYADMIN_FILENAME /tmp/pikachu/phpmyadmin \

@@ -61,7 +61,10 @@ def buildNormalProblems(homeDir: str):
             # 单容器项目
             else:
                 tag = f'{dirname}_{subdirname}'
-                cmd = f'cd {path} && docker build -t {tag} . && cd -'
+                if os.path.exists(f'{path}/download'):
+                    cmd = f'cd {path} && docker build -t {tag} --build-context download=download . && cd -'
+                else:
+                    cmd = f'cd {path} && docker build -t {tag} . && cd -'
                 print(f'build {tag} ...')
                 subprocess.check_call(cmd, shell = True)
                 ret.append(tag)

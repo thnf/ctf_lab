@@ -25,6 +25,8 @@ def main():
     tag = getDockerBuildTag()
     if os.path.exists('modules'):
         cmd = f'docker build -t {tag} --build-context modules=modules .'
+    elif os.path.exists('download'):
+        cmd = f'docker build -t {tag} --build-context download=download .'
     else:
         cmd = f'docker build -t {tag} .'
     print(cmd)

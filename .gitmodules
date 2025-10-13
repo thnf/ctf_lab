@@ -1,9 +1,6 @@
 [submodule "z9_learn/7_dvwa/dvwa"]
 	path = z9_learn/7_dvwa/dvwa
 	url = https://gitee.com/xiangxw/dvwa.git
-[submodule "z9_learn/8_pikachu/phpmyadmin"]
-	path = z9_learn/8_pikachu/phpmyadmin
-	url = https://gitee.com/mirrors/phpMyAdmin.git
 [submodule "z9_learn/8_pikachu/pikachu"]
 	path = z9_learn/8_pikachu/pikachu
 	url = https://gitee.com/xiangxw/Pikachu.git

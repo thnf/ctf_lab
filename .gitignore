@@ -6,4 +6,4 @@ images_*.tar.xz
 port.txt
 serverdir.txt
 all_images.txt
-download
+/download

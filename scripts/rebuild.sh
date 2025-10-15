@@ -24,6 +24,7 @@ if [ -f ~/port.txt ]; then cp ~/port.txt ~/ctf_lab; fi
 if [ -f ~/serverdir.txt ]; then cp ~/serverdir.txt ~/ctf_lab; fi
 if [ -f ~/allimages.txt ]; then cp ~/allimages.txt ~/ctf_lab; fi
 ln -s ../download ctf_lab/download
+cp ~/ctf_lab/scripts/rebuild.sh ~
 
 # 构建
 echo '构建中...'

@@ -9,6 +9,11 @@ if [ -z "$IP_ADDR" ]; then
     IP_ADDR=$(ip -4 addr show ens34 2>/dev/null| grep -oP '(?<=inet\s)\d+(\.\d+){3}/\d+' | cut -d '/' -f 1)
 fi
 
+# 获取vmware中ens33网卡的IPv4地址
+if [ -z "$IP_ADDR" ]; then
+    IP_ADDR=$(ip -4 addr show ens33 2>/dev/null| grep -oP '(?<=inet\s)\d+(\.\d+){3}/\d+' | cut -d '/' -f 1)
+fi
+
 # 检查是否获取到IP地址
 if [ -n "$IP_ADDR" ]; then
     echo "IP detected: $IP_ADDR"

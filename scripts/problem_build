@@ -11,7 +11,7 @@ def isProblemStart(name: str):
 
 # docker build的tag
 def getDockerBuildTag():
-    cwd = os.getcwd()
+    cwd = os.getenv('PWD')
     head, part2 = os.path.split(cwd)
     if not isProblemStart(part2): return part2
     head, part1 = os.path.split(head)

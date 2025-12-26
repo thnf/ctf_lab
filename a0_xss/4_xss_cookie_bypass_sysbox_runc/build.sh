@@ -30,6 +30,5 @@ echo 镜像提交完成:
 echo $IMAGE_NAME
 
 echo 正在清理临时容器...
-docker stop $CONTAINER_NAME
 docker rm -f $CONTAINER_NAME
 rm -f images.tar

@@ -73,8 +73,15 @@ def newGame(title: str) -> dict:
     resp = session.post(url, json = data)
     return resp.json()
 
+def setupGroups() -> list[str]:
+    print('请输入复制后所有比赛的分组，例如：23网安1 23网安2 其他，多个分组用空格隔开。')
+    print('直接回车则不分组')
+    groups = input('请输入：').strip().split()
+    groups = [group for group in groups if group.strip()]
+    return groups
+
 # 配置比赛
-def setupGame(gameInfo: dict):
+def setupGame(gameInfo: dict, groups: list[str]):
     gameId = gameInfo['id']
     endpoint = f'/api/edit/games/{gameId}'
     url = HOST + endpoint
@@ -86,6 +93,9 @@ def setupGame(gameInfo: dict):
         'practiceMode': True, # 比赛后可以练习
         'bloodBonus': 31477770, # 一二三血加成: 3%、2%、1%
     })
+    # 分组
+    if groups:
+        gameInfo['organizations'] = groups
     resp = session.put(url, json = gameInfo)
     assert resp.status_code == 200, 'setup game failed'
 
@@ -130,11 +140,12 @@ def enableChallengeForGame(gameId: int, info: dict):
 # 添加所有题目
 def addAll():
     games = UTILS.readGames('scripts/files/games.yml')
+    groups = setupGroups()
     for game in games:
         name = game['name']
         print(f'添加比赛: {name}')
         gameInfo = newGame(name)
-        setupGame(gameInfo)
+        setupGame(gameInfo, groups)
         gameId = gameInfo['id']
 
         gameDir = game.get('dir', None)

@@ -1,0 +1,58 @@
+games:
+  - name: 学习用环境
+    dir: z9_learn
+  - name: 0.信息收集
+    dir: 0_source
+  - name: 1.Web基础
+    dir: 1_web
+  - name: 2.SQL注入-union注入
+    dir: 2_union_sql
+  - name: 3.SQL注入-报错注入和注入绕过
+    dir: 3_error_sql
+  - name: 4.文件上传
+    dir: 4_upload
+  - name: 5.反序列化漏洞
+    dir: 5_serialize
+  - name: 6.暴力破解、命令执行
+    dir: 6_brute_cmd
+  - name: 7.文件包含
+    dir: 7_include
+  - name: 8.XXE
+    dir: 8_xxe
+  - name: 9.布尔注入
+    dir: 9_bool_sql
+  - name: 10.XSS
+    dir: a0_xss
+  - name: 11.Phar
+    dir: a1_phar
+  - name: 大作业
+    problem_dirs:
+      - games/0_moectf2024/0_entry/
+      - games/0_moectf2024/1_http/
+      - games/0_moectf2024/2_ez_http/
+      - games/0_moectf2024/3_prove_your_love/
+      - games/0_moectf2024/4_image_cloud_pre/
+      - games/0_moectf2024/6_road_1_startup/
+      - games/0_moectf2024/7_road_2_upload/
+      - games/0_moectf2024/8_road_3_imageupload/
+      - games/0_moectf2024/9_road_4_browser/
+      - games/0_moectf2024/a0_road_5_ezlogin/
+      - games/0_moectf2024/a1_road_6_minimoepop/
+      - games/0_moectf2024/a2_road_7_pinhack/
+      - games/0_moectf2024/a3_road_8_pinhack_extra/
+      - games/0_moectf2024/a4_static_web/
+      - games/0_moectf2024/a5_backend/
+      - games/0_moectf2024/a6_pop_moe/
+      - games/0_moectf2024/a7_bronze_man/
+      - games/0_moectf2024/a8_whos_blog/
+      - games/0_moectf2024/a9_image_cloud/
+      - games/1_0xgame2024/0_hello_web/
+      - games/1_0xgame2024/1_hello_http/
+      - games/1_0xgame2024/2_ez_sql/
+      - games/1_0xgame2024/3_ez_rce/
+      - games/1_0xgame2024/4_ez_ssti/
+      - z0_extra/0_git_history/
+      - z0_extra/1_sqlmap/
+      - z0_extra/2_sql_num/
+  - name: 信息安全数学基础
+    dir: z1_crypto

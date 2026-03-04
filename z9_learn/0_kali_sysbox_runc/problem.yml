@@ -1,0 +1,3 @@
+name: 0_kali
+desc: "简便的kali环境，暂时仅安装以下工具：  \nnmap、python3（包括requests库）、GitHack、git-dumper、code_search、sqlmap、pydictor、curl 、vim、rz、sz、micro、nano 、netcat-openbsd、iproute2  \n如需要安装其他的，可以联系老师。  \n建议自己在电脑安装一个完整的kali系统。"
+memory: 256

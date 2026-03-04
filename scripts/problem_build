@@ -1,0 +1,35 @@
+#!/usr/bin/python3
+
+import os
+import re
+import subprocess
+
+pattern = re.compile(r'(\d|[a-z]\d)_')
+# 判断name是否是以"数字_"开头或"字母_"开头
+def isProblemStart(name: str):
+    return pattern.match(name)
+
+# docker build的tag
+def getDockerBuildTag():
+    cwd = os.getenv('PWD')
+    head, part2 = os.path.split(cwd)
+    if not isProblemStart(part2): return part2
+    head, part1 = os.path.split(head)
+    if not isProblemStart(part1): return part2
+    return f'{part1}_{part2}'
+
+def main():
+    if not os.path.exists('Dockerfile'):
+        print('当前目录没有Dockerfile')
+        return
+    tag = getDockerBuildTag()
+    if os.path.exists('modules'):
+        cmd = f'docker build -t {tag} --build-context modules=modules .'
+    elif os.path.exists('download'):
+        cmd = f'docker build -t {tag} --build-context download=download .'
+    else:
+        cmd = f'docker build -t {tag} .'
+    print(cmd)
+    subprocess.call(cmd, shell = True)
+
+main()

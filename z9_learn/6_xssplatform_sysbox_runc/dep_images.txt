@@ -1,0 +1,3 @@
+nginx:1.27
+mariadb:10.11
+xssplatform_for_z9_learn_6_xssplatform

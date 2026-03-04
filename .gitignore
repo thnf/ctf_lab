@@ -1,3 +1,9 @@
 ctf_old
 base/*/Dockerfile
 __pycache__
+images_*.tar.xz
+.account
+port.txt
+serverdir.txt
+all_images.txt
+/download

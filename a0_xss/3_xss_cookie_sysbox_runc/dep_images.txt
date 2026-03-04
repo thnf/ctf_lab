@@ -1,0 +1,2 @@
+web_for_a0_xss_3_xss_cookie
+xssbot_for_a0_xss_3_xss_cookie

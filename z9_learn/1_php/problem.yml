@@ -1,0 +1,3 @@
+name: 1_学习php
+desc: "学习php的环境:  \n* 可以创建目录、新建文件、编辑和保存文件（在题目网址后加上/.atheos/，登录用户名和密码都是admin）  \n* 编辑php文件后，刷新即可访问对应php网址  \n* 可以使用phpmyadmin方便地管理数据库（在题目网址后加上/.phpmyadmin/，用户名和密码都是root）"
+memory: 128

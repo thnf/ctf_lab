@@ -1,3 +1,11 @@
-FROM base_nginx_php_74_mysql
+FROM php:7.4-fpm-alpine
+
+MODULE base
+MODULE alpine_mirror
+MODULE nginx
+MODULE php_runner_for_nginx
+MODULE mysql
+MODULE php_ext_mysql
+
 MODULE php_ext_zip
 MODULE atheos

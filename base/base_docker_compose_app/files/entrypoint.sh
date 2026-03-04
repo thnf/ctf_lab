@@ -24,8 +24,7 @@ done
 # 工作目录为/app
 if [ -f /app/run.sh ]; then
     cd /app/
-    chmod +x run.sh
-    ./run.sh
+    . run.sh
 fi
 
 tail -f /dev/null
